@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2856ef">
+  <meta name="description" content="Intern职达，为上海财经大学学生提供实习画像、职业探索和有依据的岗位比较。">
+  <title>Intern职达 · 探索你的职业可能性</title>
+  <link rel="stylesheet" href="styles.css?v=v1.3.13">
+</head>
+<body class="embedded">
+  <header class="topbar">
+    <a class="brand" href="#explore" data-action="navigate" data-value="explore" aria-label="Intern职达首页"><span class="brand-symbol">i<span></span></span><span><b>Intern<span>职达</span></b><small>SUFE CAMPUS CAREERS</small></span></a>
+    <div class="header-actions"><span class="environment">上财 · 探索版</span><button class="avatar" data-action="navigate" data-value="profile" aria-label="查看个人画像">同</button></div>
+  </header>
+  <main id="app"></main>
+  <nav class="bottom-nav" aria-label="主要导航">
+    <button data-action="navigate" data-value="explore"><span data-icon="compass"></span>职业探索</button>
+    <button data-action="navigate" data-value="saved"><span data-icon="bookmark"></span>我的收藏<span id="saved-count" class="nav-count" hidden></span></button>
+    <button data-action="navigate" data-value="profile"><span data-icon="user"></span>个人画像</button>
+  </nav>
+  <dialog id="wizard" aria-labelledby="wizard-title"></dialog>
+  <dialog id="details" aria-labelledby="details-title"></dialog>
+  <dialog id="persona-dialog" aria-labelledby="persona-title"></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="analysis.js"></script>
+  <script src="remote-analysis.js"></script>
+  <script src="personas.js?v=v1.3.13"></script>
+  <script src="roles.js?v=v1.3.13"></script>
+  <script src="growth.js?v=1.3.13"></script>
+  <script src="app.js?v=v1.3.13"></script>
+  <script src="integration.js"></script>
+</body>
+</html>

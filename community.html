@@ -1,0 +1,70 @@
+<!doctype html><html lang="zh-CN" class="community"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实习信息与经验交流广场</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f7f8fb;color:#1d2939;font:14px/1.6 system-ui,"Microsoft YaHei",sans-serif}.toolbar{display:flex;justify-content:space-between;align-items:center;padding:10px 4px 14px;gap:12px}.toolbar h2{margin:0;font-size:18px}.toolbar small{color:#8490a2}.compose{background:#315be8;color:white;border:0;border-radius:9px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer}.columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.feed-col{background:#fff;border:1px solid #e5e9f1;border-radius:12px;overflow:hidden;min-width:0}.feed-col>header{position:sticky;top:0;background:#fff;border-bottom:1px solid #edf0f5;padding:12px;display:flex;justify-content:space-between;align-items:center;z-index:1}.feed-col>header b{font-size:15px}.feed-col>header small,.feed-col>header span{display:block;color:#8a96a8;font-size:11px}.feed-scroll{height:calc(100vh - 190px);min-height:490px;overflow-y:auto;overscroll-behavior:contain;padding:10px}.post{border-bottom:1px solid #edf0f5;padding:7px 2px 14px;margin-bottom:12px}.post-head{display:flex;align-items:center;gap:8px}.avatar{width:36px;height:36px;border:0;border-radius:50%;background:#e8efff;color:#315be8;font-weight:800;cursor:pointer;flex:none}.author{min-width:0;flex:1}.author b{display:block;color:#31518d;font-size:13px}.author small{display:block;color:#98a1af;font-size:10px}.tag{font-size:10px;background:#eef2ff;color:#315be8;padding:3px 7px;border-radius:5px;white-space:nowrap}.post-kind{color:#8792a2;font-size:10px;margin:9px 0 3px}.post-text{font-size:13px;line-height:1.7;margin:0 0 9px;white-space:pre-wrap}.job-mini{background:#f4f5f7;border-radius:8px;padding:10px;display:flex;justify-content:space-between;gap:8px;align-items:center}.job-mini b,.job-mini small{display:block}.job-mini b{font-size:12px}.job-mini small{color:#8a94a3;font-size:10px;margin-top:3px}.outline{border:1px solid #dce4f5;color:#315be8;background:white;border-radius:7px;padding:6px 8px;font-size:10px;cursor:pointer;white-space:nowrap}.post-actions{display:flex;gap:12px;margin-top:8px}.post-actions button{border:0;background:none;color:#8a94a3;font-size:11px;padding:2px;cursor:pointer}.empty{text-align:center;color:#9aa4b2;padding:35px 8px}.modal{border:0;border-radius:14px;width:min(520px,calc(100% - 24px));padding:22px;box-shadow:0 18px 60px #172b4d33}.modal::backdrop{background:#14213a66}.modal h3{margin:0 0 14px}.field{margin:12px 0}.field label{display:block;font-weight:650;margin-bottom:5px}.field input,.field textarea,.field select{width:100%;border:1px solid #d9e0eb;border-radius:8px;padding:9px;font:inherit}.field textarea{min-height:110px}.modal-actions{display:flex;justify-content:flex-end;gap:8px}.secondary{background:white;border:1px solid #d9e0eb;border-radius:8px;padding:8px 12px}.author-post{padding:9px;background:#f6f8fb;border-radius:8px}.channels{display:flex;gap:9px;flex-wrap:wrap}.channels label{font-weight:400}.channels input{accent-color:#315be8}.notice{font-size:11px;color:#8994a4;margin-top:8px}@media(max-width:760px){.columns{grid-template-columns:repeat(3,minmax(240px,1fr));overflow-x:auto;padding-bottom:8px}.feed-scroll{height:680px}.toolbar{align-items:flex-start}.toolbar small{display:block}}
+
+.source-link{font-size:12px;margin:8px 0;color:#315be8;display:block}.source-link[hidden]{display:none!important}.source-link a{color:#315be8;text-decoration:none}.source-link a:hover{text-decoration:underline}
+.feed-scroll{scrollbar-width:thin}
+.post{background:#fff}
+@media(max-width:980px){.columns{grid-template-columns:repeat(3,minmax(260px,1fr));overflow-x:auto}.feed-scroll{height:calc(100vh - 220px)}}
+.community body{background:#fff;color:#172632;padding:14px;min-width:0;overflow-wrap:anywhere}
+.community .toolbar{padding-inline:0}
+.community-filters{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-bottom:12px}
+.track-filter{display:flex;align-items:center;gap:8px;font-weight:700}
+.track-filter select{background:#fff;color:#172632;border:1px solid #b9c9c0;border-radius:6px;padding:5px 8px;font:inherit}
+.community .filter-empty{grid-column:1/-1;color:#546672}
+.compose{background:#1c594c}
+.channels label{display:inline-flex;align-items:center;gap:4px;border:1px solid #d9e1df;border-radius:6px;padding:4px 8px;cursor:pointer}
+.channels input{accent-color:#1c594c}
+.feed-col{border-color:#d9e1df;border-radius:9px}
+.feed-col>header{background:#f1f5ef}
+.feed-col>header small{color:#546672}
+.feed-scroll{min-height:230px;height:calc(100dvh - 182px);overscroll-behavior:auto}
+.post-actions button,.author small,.post-kind,.notice{color:#546672}
+#compose-modal{padding:0;width:min(590px,calc(100% - 20px));max-height:none;overflow:hidden}
+#compose-form{display:flex;flex-direction:column;max-height:calc(100dvh - 20px)}
+.compose-head,#compose-form .modal-actions{flex:none;background:#fff;padding:10px 16px}
+.compose-head{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #d9e1df}
+.compose-head h3{margin:0}
+.compose-head button{font:inherit;padding:5px 10px;cursor:pointer}
+.compose-body{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px 16px;scroll-padding-block:12px}
+.compose-body:focus-visible{outline:2px solid #1c594c;outline-offset:-2px}
+.compose-body fieldset{border:0;padding:0;margin:0 0 16px;min-width:0}
+.compose-body fieldset+fieldset{border-top:1px solid #d9e1df;padding-top:4px}
+.compose-body legend{padding:0 8px 0 0;font-weight:750;color:#1c594c}
+.compose-body textarea{resize:vertical}
+#compose-form .modal-actions{border-top:1px solid #d9e1df;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+@media(max-width:760px){
+ .columns{grid-template-columns:minmax(0,1fr);overflow:visible}
+ .feed-scroll{height:auto;min-height:0;overflow:visible}
+ .feed-col>header{position:static}
+}
+</style></head><body><div class="toolbar"><div><h2>社区动态</h2></div><button class="compose" id="compose-open">＋ 发布动态</button></div><div class="community-filters">
+  <div class="track-filter"><label for="track-filter">赛道</label><select id="track-filter"><option value="">全部赛道</option></select></div>
+  <div id="channel-select" class="channels" role="group" aria-label="筛选动态栏目"></div>
+</div><main id="columns" class="columns"></main>
+<dialog id="compose-modal" class="modal" aria-labelledby="compose-title">
+<form id="compose-form">
+<header class="compose-head"><h3 id="compose-title">发布动态</h3><button type="button" id="compose-close" class="secondary" aria-label="关闭编辑器">关闭</button></header>
+<div class="compose-body" tabindex="0" role="region" aria-label="动态编辑表单">
+<fieldset><legend>动态内容</legend>
+<div class="field"><label for="post-kind">发布内容类型（必选）</label><select id="post-kind" required><option value="岗位 / 实习 JD">岗位 / 实习 JD</option><option value="实习与求职经验">实习与求职经验</option><option value="求助与提问">求助与提问</option></select></div>
+<div class="field"><label for="post-tag">所属赛道（必选）</label><select id="post-tag" required><option value="">请选择赛道</option></select></div>
+<div class="field"><label for="post-content">动态正文</label><textarea id="post-content" required maxlength="1800" placeholder="分享实习 JD、岗位信息、实习经验，或描述你希望获得帮助的问题…"></textarea></div>
+</fieldset>
+<fieldset><legend>发布者与来源</legend>
+<div class="field"><label for="publisher-type">发布者身份 / 信息来源</label><select id="publisher-type"><option value="student">在校同学</option><option value="alumni">学长学姐</option><option value="company">企业官方</option><option value="wechat">公众号</option><option value="agency">中介 / 求职机构</option><option value="campus_wall">校园墙 / 校园社群</option></select></div>
+<div class="field"><label for="post-author">发布者名称</label><input id="post-author" placeholder="例如：某某学姐 / XX公司招聘团队 / XX公众号" value="我"></div>
+<div class="field"><label for="post-role">身份介绍 / 来源说明</label><input id="post-role" placeholder="例如：上财金融学 2024 届 / 企业招聘 / 投研求职分享"></div>
+<div class="field"><label for="post-intro">个人介绍（头像主页展示）</label><textarea id="post-intro" placeholder="介绍你的专业、年级、实习经历、擅长方向；企业或公众号可填写账号 / 机构介绍。"></textarea></div>
+<div class="field"><label for="post-link">主页 / 原始信息链接（选填）</label><input id="post-link" type="url" placeholder="https://..."></div>
+<div class="field"><label for="post-contact">可公开联系信息（选填）</label><input id="post-contact" placeholder="公众号名称、公开邮箱或其他公开联系方式"></div>
+</fieldset>
+<fieldset><legend>关联岗位（选填）</legend>
+<div class="field"><label for="post-company">关联公司（选填）</label><input id="post-company" placeholder="例如：某某证券"></div>
+<div class="field"><label for="post-title">关联岗位（选填）</label><input id="post-title" placeholder="例如：行业研究实习生"></div>
+<div class="field"><label for="post-jd">岗位 JD（选填）</label><textarea id="post-jd" placeholder="粘贴岗位职责、任职要求、到岗安排等。"></textarea></div>
+</fieldset>
+<p class="notice">演示版本将动态、发布者资料和私信记录保存在当前浏览器。外部链接由发布者自行填写，请核验来源。请勿发布未经授权的他人隐私。</p>
+</div>
+<footer class="modal-actions"><button type="button" class="secondary" id="compose-cancel">取消</button><button class="compose" type="submit">发布动态</button></footer>
+</form></dialog>
+<dialog id="author-modal" class="modal"><h3 id="author-name">发布者</h3><p id="author-role" class="notice"></p><p id="author-intro" style="margin:12px 0"></p><a id="author-link" class="source-link" target="_blank" rel="noopener noreferrer" hidden>访问主页 / 原文 ↗</a><p id="author-contact" class="notice"></p><div id="author-posts"></div><div class="modal-actions" style="margin-top:15px"><button class="secondary" id="author-close">关闭</button><button class="compose" id="dm-open">发送私信</button></div></dialog><dialog id="dm-modal" class="modal"><h3 id="dm-title">发送私信</h3><p id="dm-context" class="notice"></p><form id="dm-form"><div class="field"><label>私信内容</label><textarea id="dm-message" required maxlength="1000" placeholder="写下你想咨询的问题…"></textarea></div><p class="notice">当前演示版仅在本机保存私信草稿，不会真实发送给对方。正式上线需接入账号体系和站内消息服务。</p><div class="modal-actions"><button type="button" class="secondary" id="dm-cancel">取消</button><button class="compose" type="submit">保存私信</button></div></form></dialog><script src="community.js?v=1.3.13"></script></body></html>

@@ -1,0 +1,989 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Intern职达 · 岗位问答</title>
+  <style>
+    :root{color-scheme:light;--bg:#f1f5fe;--white:#fff;--ink:#152540;--muted:#536784;--line:#d8e3f8;--blue:#254fee;--blue-hover:#1739c7;--accent:#eaf0ff;--dark:#112649;--input-line:#b8c8e5;--surface:#f6f8ff;--red:#842f2a;--red-bg:#fbefea;--amber:#745316;--amber-bg:#fcf4dc;font:16px/1.6 system-ui,"Microsoft YaHei","PingFang SC",sans-serif}
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;color:var(--ink);background:var(--bg)}
+    :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+    .bar{background:#fff;border-bottom:1px solid var(--line)}
+    .bar-inner,.frame{width:min(1180px,calc(100% - 2.4rem));margin:auto}
+    .bar-inner{min-height:5rem;display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+    .wordmark{display:flex;align-items:center;gap:.55rem;color:var(--dark);font-size:clamp(1.2rem,2.6vw,1.7rem);font-weight:800;letter-spacing:-.04em}
+    .wordmark b{display:inline-grid;place-items:center;border-radius:.75rem;width:2.55rem;height:2.55rem;flex:none;background:var(--blue);color:#fff;font-size:1.48rem;letter-spacing:-.06em}.wordmark em{color:var(--blue);font-style:normal}
+    .preview{color:#2146c4;background:var(--accent);border-radius:.6rem;padding:.35rem .7rem;font-size:.875rem;font-weight:650}
+    .frame{padding:1.85rem 0 2.6rem}
+    .intro{padding:clamp(1rem,2.8vw,2.15rem) 0 clamp(1.2rem,2.6vw,2rem);color:var(--dark)}
+    h1,h2,h3,p{margin:0}
+    h1{font-size:clamp(1.7rem,4.8vw,2.9rem);line-height:1.12;letter-spacing:-.05em}
+    .intro p{margin-top:.65rem;color:var(--muted);font-size:clamp(1rem,1.7vw,1.12rem)}
+    h2{font-size:1.28rem;line-height:1.35}
+    h3{font-size:1rem;margin-bottom:.4rem}
+    .inputs,.results-grid{display:grid;gap:1rem}
+    .inputs{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);margin-top:1rem;align-items:start}
+    .card{padding:clamp(1rem,2.6vw,1.5rem);background:var(--white);border:1px solid var(--line);border-radius:1.2rem;min-width:0;box-shadow:0 .25rem 1.4rem rgba(25,53,110,.055)}
+    .card-header,.row,.profile-meta,.result-header,.composer{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap}
+    .subtle{color:var(--muted);font-size:.875rem}
+    .block{display:block;font-weight:650;margin-bottom:.3rem}
+    .field{margin-top:.9rem}
+    textarea,input,select,button{font:inherit}
+    textarea,input[type=text],input[type=url],input[type=number],select{display:block;width:100%;border:1px solid var(--input-line);border-radius:.65rem;background:#fff;color:var(--ink);padding:.6rem .72rem;min-width:0}
+    textarea{min-height:9rem;resize:vertical;line-height:1.65}
+    select{width:auto;max-width:100%}
+    #jd{min-height:12rem;background:var(--surface)}
+    button{cursor:pointer;border:1px solid var(--input-line);border-radius:.65rem;color:var(--blue);background:#fff;padding:.53rem .8rem;font-weight:700}
+    button:hover{background:var(--accent)}
+    button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+    button.primary:hover{background:var(--blue-hover);border-color:var(--blue-hover)}
+    button:disabled{cursor:default;opacity:.55}
+    .profile-meta{justify-content:flex-start;margin:.65rem 0}
+    .chip{display:inline-block;border-radius:.45rem;padding:.17rem .58rem;background:var(--accent);color:#2349ca;font-size:.835rem;font-weight:700}
+    .profile-list{display:grid;grid-template-columns:6em minmax(0,1fr);gap:.28rem .5rem;margin:.9rem 0;padding:.8rem .9rem;background:var(--surface);border-radius:.7rem}
+    dt{color:var(--muted)}dd{margin:0;font-weight:650;overflow-wrap:anywhere}
+    .skills,.list{padding-left:1.25rem;margin:.4rem 0}
+    li+li{margin-top:.35rem}
+    .skills li{font-size:.93rem}
+    .skills span{color:var(--muted)}
+    details{margin-top:1rem;border-top:1px solid var(--line);padding-top:.65rem}
+    summary{cursor:pointer;color:var(--blue);font-weight:700}
+    .edit-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.7rem}
+    fieldset{margin:.7rem 0;border:1px solid var(--line);border-radius:.55rem;padding:.5rem .65rem}
+    legend{color:var(--muted);font-size:.875rem}
+    .days{display:flex;flex-wrap:wrap;gap:.45rem .9rem}
+    input[type=checkbox]{accent-color:var(--blue)}
+    .form-foot{margin-top:.9rem}
+    .error{margin:.65rem 0 0;color:var(--red);font-weight:650}
+    #analysis{margin-top:1.15rem}
+    .status{margin:.75rem 0;padding:.7rem .9rem;background:var(--accent);border-radius:.65rem;border-left:.25rem solid var(--blue)}
+    .status[data-state=conflict]{background:var(--red-bg);color:var(--red);border-left-color:#aa433c}
+    .status[data-state=unknown]{background:var(--amber-bg);color:var(--amber);border-left-color:#a5771c}
+    .status strong{display:block}
+    .career-plan{margin:1rem 0;padding:clamp(.95rem,2.4vw,1.35rem);border:1px solid var(--line);border-radius:.85rem;background:var(--surface)}
+    .career-title{font-size:1.16rem;color:var(--dark)}
+    .career-badge[data-tone=caution]{background:var(--amber-bg);color:var(--amber)}
+    .career-badge[data-tone=stop]{background:var(--red-bg);color:var(--red)}
+    .career-rationale{margin-top:.55rem}
+    .career-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:.9rem;padding-top:.9rem;border-top:1px solid var(--line)}
+    .career-grid h3{margin-bottom:.3rem}
+    .career-grid .list{margin:0}
+    .results-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:1rem}
+    .result-group{padding:.95rem;border:1px solid var(--line);border-radius:.7rem}
+    .result-group ul{margin:.35rem 0 0}
+    .result-group h3:not(:first-child){margin-top:.75rem}
+    .source{font-size:.85rem;font-weight:700;color:var(--blue)}
+    blockquote{margin:.55rem 0;padding:.4rem .65rem;border-left:.22rem solid var(--line);overflow-wrap:anywhere}
+    .evidence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 .9rem}
+    #chat{margin-top:1rem}
+    .message{max-width:75ch;margin:.55rem 0;padding:.65rem .85rem;border:1px solid var(--line);border-radius:.65rem;white-space:pre-wrap;overflow-wrap:anywhere}
+    .message.user{background:var(--accent);margin-left:auto}
+    .message.assistant{background:var(--surface)}
+    .suggestions{display:flex;flex-wrap:wrap;gap:.45rem;margin:.7rem 0}
+    .suggestions button{border-radius:2rem;font-size:.875rem;padding:.25rem .65rem}
+    .composer{flex-wrap:nowrap;margin-top:.85rem}
+    .composer button{white-space:nowrap}
+    .warn{color:var(--amber);font-weight:650}
+    [hidden]{display:none!important}
+    @media(max-width:760px){.inputs,.results-grid,.evidence,.career-grid{grid-template-columns:1fr}.frame,.bar-inner{width:calc(100% - 1.25rem)}.edit-grid{grid-template-columns:1fr}}
+    @media print{body,.card{background:#fff}.frame,.bar-inner{width:100%}.intro{color:var(--ink);background:white}.intro p{color:var(--muted)}button,select,.composer{display:none}.card{break-inside:avoid}}
+  </style>
+<style>.bar,.intro{display:none!important}.frame{padding-top:12px}.card{box-shadow:none}</style>
+  <style>
+    /* Embedded B module: preserve the original JD analysis workflow and the follow-up assistant.
+       The right pane scrolls internally; the outer career dashboard stays fixed to the viewport. */
+    html:has(body.assistant-embed), body.assistant-embed{height:100%;min-height:0;overflow:hidden;background:#fff}
+    body.assistant-embed .bar,body.assistant-embed .intro{display:none!important}
+    body.assistant-embed .frame{width:100%;height:100%;max-height:100%;padding:12px 14px 18px;display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain}
+    body.assistant-embed .inputs{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0;align-items:stretch}
+    body.assistant-embed .card{padding:14px;border-radius:13px}
+    body.assistant-embed .card h2{font-size:17px}
+    body.assistant-embed .field{margin-top:9px}
+    body.assistant-embed #jd{min-height:118px;max-height:190px;font-size:13px;padding:9px 10px}
+    body.assistant-embed #source{font-size:13px;padding:8px 10px}
+    body.assistant-embed .form-foot{margin-top:9px;gap:8px}
+    body.assistant-embed .form-foot button{padding:8px 12px;font-size:13px}
+    body.assistant-embed .profile-list{margin:8px 0;padding:8px 10px;font-size:12px}
+    body.assistant-embed .skills{font-size:12px;margin:5px 0}
+    body.assistant-embed details{margin-top:8px}
+    body.assistant-embed #analysis{display:block!important;margin:12px 0}
+    body.assistant-embed #analysis .card{padding:13px}
+    body.assistant-embed .career-plan{margin:8px 0;padding:10px}
+    body.assistant-embed .career-grid,body.assistant-embed .results-grid,body.assistant-embed .evidence{grid-template-columns:1fr;gap:8px}
+    body.assistant-embed #chat{display:flex!important;flex-direction:column;flex:none;min-height:250px;height:285px;margin:0 0 12px;border:1px solid var(--line);border-radius:14px;box-shadow:none;padding:14px;background:#fff}
+    body.assistant-embed #chat h2{font-size:18px;margin-bottom:5px}
+    body.assistant-embed #chat:before{content:'先问求职问题；分析 JD 后可继续深入追问';display:block;color:#8192aa;font-size:12px;margin:2px 0 8px}
+    body.assistant-embed .suggestions{margin:6px 0 7px;gap:5px;flex-wrap:wrap}
+    body.assistant-embed .suggestions button{border:0;background:#edf2fb;color:#476184;border-radius:9px;padding:7px 9px;font-size:12px;font-weight:500}
+    body.assistant-embed #messages{flex:1;overflow:auto;min-height:45px;max-height:95px;padding:5px 0}
+    body.assistant-embed .message{max-width:94%;font-size:13px;line-height:1.65;padding:9px 11px;border-radius:10px}
+    body.assistant-embed .message strong{display:none}
+    body.assistant-embed .message.assistant{background:#f0f4fb;border:0;margin-right:auto}
+    body.assistant-embed .message.user{background:#e7efff;border:0;color:#1c3975}
+    body.assistant-embed .composer{margin-top:8px;align-items:stretch;gap:8px}
+    body.assistant-embed .composer input{min-height:38px;border-color:#d5dfef;border-radius:9px;padding:9px 10px;font-size:13px}
+    body.assistant-embed .composer button{min-width:52px;border-radius:9px;padding:7px 10px;font-size:13px}
+    body.assistant-embed .subtle{font-size:11px}
+    body.assistant-embed #chat[hidden]{display:flex!important} body.assistant-embed [hidden]:not(#chat){display:none!important}
+    @media(max-width:1000px){body.assistant-embed .frame{padding:10px}.assistant-embed #chat{height:410px;min-height:370px}}
+  </style>
+<style>
+/* V1.3.12 独立对话空间与清晰报告 */
+.assistant-tabs{display:flex;gap:6px;background:#f0f4fb;padding:5px;border-radius:12px;flex:none;margin-bottom:14px}
+.assistant-tabs button{flex:1;border:0;background:transparent;color:#71819a;font-size:13px;border-radius:9px;padding:9px 6px;font-weight:600}
+.assistant-tabs button[aria-selected="true"]{background:#fff;color:#315be8;box-shadow:0 2px 7px #27467b10}
+body.assistant-embed .frame{padding:16px;gap:0;overflow:hidden;background:#f8faff}
+body.assistant-embed #chat[hidden],body.assistant-embed #analysis[hidden],body.assistant-embed #assistant-materials[hidden]{display:none!important}
+body.assistant-embed #chat:not([hidden]){display:flex!important;flex:1;min-height:0;height:auto;max-height:none;margin:0;padding:20px;border:1px solid #e3eaf6;background:#fff;border-radius:16px;gap:10px}
+body.assistant-embed #chat:before{display:none}
+body.assistant-embed #chat h2{font-size:21px;margin:0;letter-spacing:-.02em}
+.chat-caption{font-size:12px;color:#8493a9;line-height:1.7;margin:0}
+body.assistant-embed #messages{flex:1;min-height:120px;max-height:none;padding:8px 4px;scrollbar-width:thin;display:flex;flex-direction:column;gap:12px}
+body.assistant-embed .message{font-size:14px;line-height:1.85;padding:13px 15px;margin:0;border-radius:13px;flex:none;max-width:96%}
+body.assistant-embed .suggestions{margin:0;gap:6px;padding-bottom:10px;border-bottom:1px solid #edf1f8}
+body.assistant-embed .suggestions button{font-size:11px;padding:6px 9px}
+body.assistant-embed .composer{margin:0;padding-top:12px;border-top:1px solid #edf1f8;flex:none;gap:8px}
+body.assistant-embed .composer input{min-height:46px;background:#f8faff;font-size:13px}
+body.assistant-embed .composer button{border-radius:11px;min-width:60px}
+body.assistant-embed #analysis:not([hidden]){display:block;flex:1;min-height:0;overflow-y:auto;margin:0;padding:20px;border-radius:16px;scrollbar-width:thin}
+body.assistant-embed .inputs:not([hidden]){display:block;overflow-y:auto;flex:1;min-height:0;padding-right:3px;scrollbar-width:thin}
+body.assistant-embed .inputs .card{padding:19px;margin-bottom:16px;border-radius:15px}
+body.assistant-embed .inputs .card-header{align-items:flex-start;gap:12px}
+body.assistant-embed .inputs .card-header select{width:100%;font-size:12px}
+body.assistant-embed #jd{min-height:180px;max-height:340px;line-height:1.8}
+body.assistant-embed .profile-list{font-size:13px;padding:14px;gap:8px}
+.detail-report{margin:20px 0}.detail-report>h3{margin-bottom:12px;font-size:17px}
+.detail-dimension{padding:16px;border:1px solid #e2e9f4;border-radius:12px;background:#fbfcff;margin-bottom:12px}
+.detail-dimension header{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px;align-items:flex-start}
+.detail-dimension h4{font-size:14px;margin:0}.detail-status{font-size:11px;color:#657da2;white-space:nowrap}
+.detail-dimension dl{margin:0;display:grid;gap:5px}.detail-dimension dt{font-size:11px;color:#8997ad;margin-top:5px}.detail-dimension dd{font-size:13px;font-weight:400;line-height:1.85;white-space:pre-line;color:#354965}
+.report-next{padding:14px 16px;background:#f0f5ff;border-radius:12px;margin-bottom:10px}.report-next b{font-size:13px}.report-next p{font-size:13px;line-height:1.85;margin-top:5px;color:#506886}
+.report-boundary{font-size:11px;color:#8391a7;line-height:1.8;margin-top:16px}
+@media(max-width:420px){body.assistant-embed .frame{padding:10px}body.assistant-embed #chat:not([hidden]){padding:14px;gap:9px}.assistant-tabs button{font-size:12px}body.assistant-embed .suggestions button{font-size:10px}body.assistant-embed .message{font-size:13px;padding:11px}body.assistant-embed .composer input{font-size:12px}}
+
+/* Intern职达 workspace palette. */
+body.assistant-embed {
+  --ink:#172632;--dark:#172632;--muted:#546672;--line:#d9e1df;--input-line:#bfcdc6;
+  --blue:#1c594c;--blue-hover:#154437;--accent:#eaf0e9;--surface:#f7f8f5;
+}
+body.assistant-embed .frame {background:#f7f8f5}
+.assistant-tabs {background:#eaf0e9;border-radius:8px}
+.assistant-tabs button {color:#546672;border-radius:6px}
+.assistant-tabs button[aria-selected="true"] {color:#1c594c;box-shadow:none}
+body.assistant-embed #chat:not([hidden]), body.assistant-embed #analysis:not([hidden]), body.assistant-embed .inputs .card {
+  border-color:var(--line);border-radius:9px;box-shadow:none;
+}
+body.assistant-embed .composer input {background:#f7f8f5;border-color:var(--input-line)}
+body.assistant-embed .composer button {border-radius:7px}
+body.assistant-embed .message.assistant {background:#eef2ee}
+body.assistant-embed .message.user {background:#dcebe2;color:#154437}
+body.assistant-embed .suggestions button {background:#f0f3ee;color:#355e54;border-radius:6px}
+body.assistant-embed #messages {min-height:60px}
+.chat-caption {color:#546672}
+</style>
+<script src="detailed-report.js?v=1.3.12"></script>
+</head>
+<body>
+  <script>if(new URLSearchParams(location.search).get("assistant")==="1")document.body.classList.add("assistant-embed");</script>
+  <header class="bar">
+    <div class="bar-inner">
+      <div class="wordmark"><b aria-hidden="true">i.</b><span><em>Intern</em>职达</span></div>
+      <div class="preview">成员 B · 岗位问答</div>
+    </div>
+  </header>
+  <main class="frame">
+    <section class="intro" aria-labelledby="main-title">
+      <h1 id="main-title">这份实习适合我吗？</h1>
+      <p>粘贴招聘描述，看看它能为你的职业方向积累什么、现在值不值得投递。</p>
+    </section>
+    <nav class="assistant-tabs" id="assistant-tabs" aria-label="职业助手内容" hidden><button type="button" data-assistant-tab="chat" aria-selected="true">职业对话</button><button type="button" data-assistant-tab="report" aria-selected="false">适配报告</button><button type="button" data-assistant-tab="materials" aria-selected="false">岗位资料</button></nav>
+    <section data-assistant-panel="chat" class="card" id="chat" aria-labelledby="chat-heading" hidden>
+      <h2 id="chat-heading">继续追问</h2><p class="chat-caption">结合当前画像和岗位信息，陪你把实习选择想清楚。</p>
+      <div class="suggestions" aria-label="推荐问题">
+        <button type="button">这份实习值得我去吗？</button>
+        <button type="button">我该先补哪些技能？</button>
+        <button type="button">可以怎么问带教？</button>
+      </div>
+      <div id="messages" role="log" aria-live="polite" aria-label="问答记录"></div>
+      <form class="composer" id="chat-form">
+        <input id="question" type="text" aria-label="你的问题" placeholder="问求职问题；分析 JD 后可继续追问…" maxlength="300" required>
+        <button class="primary" id="ask" type="submit">发送</button>
+      </form>
+    </section>
+
+    <div class="inputs" id="assistant-materials" data-assistant-panel="materials">
+      <form class="card" id="job-form">
+        <div class="card-header">
+          <h2>岗位描述</h2>
+          <select id="sample" aria-label="载入岗位样例">
+            <option value="growth">样例 · 商业分析与带教</option>
+            <option value="conflict">样例 · 到岗时间冲突</option>
+            <option value="unknown">样例 · 关键信息缺失</option>
+            <option value="custom">粘贴我的 JD</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="block" for="jd">招聘描述（JD）</label>
+          <textarea id="jd" maxlength="12000" required placeholder="粘贴职位职责、招聘要求与到岗时间…" spellcheck="false"></textarea>
+        </div>
+        <div class="field">
+          <label class="block" for="source">招聘来源 <span class="subtle">选填</span></label>
+          <input id="source" type="url" maxlength="2048" placeholder="https://…" autocomplete="off">
+        </div>
+        <div class="row form-foot">
+          <button class="primary" type="submit">结合画像分析</button>
+          <span class="subtle">本地规则演示 · 无需密钥</span>
+        </div>
+        <p id="job-error" class="error" role="alert" hidden></p>
+      </form>
+
+      <section class="card" aria-labelledby="profile-heading">
+        <h2 id="profile-heading">我的能力画像</h2>
+        <div class="profile-meta">
+          <span class="chip" id="profile-source">演示画像</span><span class="subtle" id="version"></span>
+        </div>
+        <dl class="profile-list">
+          <dt>职业方向</dt><dd id="profile-direction"></dd>
+          <dt>每周可到岗</dt><dd id="profile-days"></dd>
+          <dt>可持续时间</dt><dd id="profile-months"></dd>
+        </dl>
+        <h3>技能与证据</h3>
+        <ul id="profile-skills" class="skills"></ul>
+        <button id="edit-shared-profile" type="button" hidden>修改画像（与左侧同步）</button>
+        <details id="profile-edit">
+          <summary>修改演示画像</summary>
+          <form id="profile-form">
+            <div class="edit-grid">
+              <div class="field"><label class="block" for="direction-edit">职业方向</label><input id="direction-edit" type="text" maxlength="60"></div>
+              <div class="field"><label class="block" for="months-edit">可实习月数</label><input id="months-edit" type="number" min="0" max="36" step=".5"></div>
+            </div>
+            <fieldset>
+              <legend>可到岗日</legend>
+              <div id="days-edit" class="days"></div>
+            </fieldset>
+            <label class="block" for="skills-edit">技能证据 <span class="subtle">每行一项，格式如 SQL：课程项目用过 JOIN</span></label>
+            <textarea id="skills-edit" maxlength="1800" rows="3"></textarea>
+            <div class="form-foot"><button type="submit">保存画像</button></div>
+          </form>
+        </details>
+      </section>
+    </div>
+
+    <section data-assistant-panel="report" class="card" id="analysis" aria-labelledby="result-heading" hidden>
+      <div class="result-header">
+        <h2 id="result-heading">岗位适配分析</h2>
+        <span class="chip" id="analysis-version"></span>
+      </div>
+      <div id="verdict" class="status" role="status">
+        <strong id="status"></strong>
+        <p id="summary"></p>
+      </div>
+      <p class="warn" id="stale" hidden>输入已更新。点击「结合画像分析」刷新结论并继续追问。</p>
+      <section class="career-plan" id="career-plan" aria-labelledby="career-heading" hidden>
+        <div class="result-header">
+          <h3 id="career-heading" class="career-title">职业发展建议</h3>
+          <strong class="chip career-badge" id="career-decision"></strong>
+        </div>
+        <p class="career-rationale" id="career-rationale"></p>
+        <div class="career-grid">
+          <div>
+            <h3>这段实习对你的意义</h3>
+            <p id="career-meaning"></p>
+          </div>
+          <div>
+            <h3>决定前先做什么</h3>
+            <ul class="list" id="career-next-steps"></ul>
+          </div>
+        </div>
+      </section>
+      <p class="subtle" id="requirement-summary"></p>
+      <section id="detailed-report" class="detail-report"></section>
+      <details class="report-original"><summary>更多规则判断与核实问题</summary>
+      <div class="results-grid">
+        <div class="result-group">
+          <h3>岗位方向与成长</h3>
+          <p id="result-direction"></p>
+          <p id="growth"></p>
+          <h3>适配点</h3><ul class="list" id="matches"></ul>
+          <h3>待补能力证据</h3><ul class="list" id="gaps"></ul>
+        </div>
+        <div class="result-group">
+          <div id="conflict-area" hidden><h3>到岗与时长冲突</h3><ul class="list" id="conflicts"></ul></div>
+          <h3>仍需核实</h3><ul class="list" id="unknown"></ul>
+          <div id="risk-area" hidden><h3>需要核验的招聘表述</h3><ul class="list" id="risks"></ul></div>
+          <h3>面试前可以这样问</h3><ul class="list" id="questions"></ul>
+        </div>
+      </div>
+      </details>
+      <details>
+        <summary>查看分析依据与原文</summary>
+        <div class="evidence" id="evidence"></div>
+      </details>
+    </section>
+
+
+  </main>
+
+  <script>
+  (function (root) {
+  "use strict";
+
+  const weekdays = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"];
+  const chineseNumber = { 一: 1, 二: 2, 两: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9, 十: 10 };
+  const number = "(?:[0-9]+(?:\\.[0-9]+)?|[一二两三四五六七八九十])";
+  const range = "(?:\\s*[-–—~～至]\\s*" + number + ")?";
+  const attendanceWords = "(?:出勤|到岗|现场|线下|工作)";
+  const dayCountRx = new RegExp("(?:每周|一周|周内)\\s*" + attendanceWords
+    + "?\\s*(?:需|须|可|能)?\\s*(?:最低|至少|不少于|不低于)?\\s*" + attendanceWords
+    + "?\\s*(" + number + ")" + range + "\\s*(?:个?工作日|天|日)");
+  const reverseDayRx = new RegExp("(" + number + ")" + range + "\\s*(?:个?工作日|天)\\s*(?:[/／]周|每周)");
+  const monthRx = new RegExp("(" + number + ")" + range + "\\s*个?月");
+  const fixedRx = /(?:固定(?:到岗|出勤)?(?:日|时间)?|到岗(?:日|时间)|出勤(?:日|时间))\s*[：:]?\s*(?:为|是|在)?\s*((?:周|星期|礼拜)[一二三四五六日天](?:\s*[、，,及和与/至到~～—–-]\s*(?:(?:周|星期|礼拜)?[一二三四五六日天]))*)/u;
+  const flexible = /可协商|可调整|灵活安排|视情况|面议|时间不限|非硬性/u;
+  const selectable = /到岗日(?:期)?(?:可自选|任选)|工作日内(?:任选|自选)|具体日期(?:可自选|任选)/u;
+  const datesOnly = /(?:到岗日(?:期)?|具体日期|哪几天|排班日)\s*(?:可协商|可调整|灵活安排|面议)/u;
+  const soft = /优先|加分|为佳|更好|希望/u;
+  const minimum = /至少|最低|不少于|不低于|必须|不得少于/u;
+  const cap = /最多|至多|不超过|≤/u;
+  const deny = /无须|无需|不要求|不需要|不收取|不会索取|谨防|警惕/u;
+  const riskWords = /付费内推|培训费|报名费|保证金|押金|先交费|先缴费|银行卡密码|验证码|身份证原件/u;
+  const growthWords = /导师|带教|培养计划|独立负责|作品集|项目复盘|反馈机制/u;
+  const occupationCues = {
+    数据分析: ["数据分析", "商业分析", "数据清洗", "清洗数据", "数据报表", "指标分析", "数据可视化", "可视化报表", "看板"],
+    商业分析: ["商业分析", "数据分析", "数据报表", "经营分析", "指标分析", "市场调研", "看板"],
+    运营: ["运营", "活动策划", "用户增长", "内容策划", "社群", "活动复盘"],
+    产品: ["产品", "用户访谈", "需求分析", "需求梳理", "原型设计"],
+    市场: ["市场", "竞品调研", "品牌", "营销", "活动策划"],
+    金融: ["金融", "财务分析", "尽职调查", "投资分析", "估值"],
+  };
+  const commonSkills = {
+    SQL: ["SQL", "MySQL", "PostgreSQL"],
+    Python: ["Python", "Pandas", "NumPy"],
+    Excel: ["Excel", "VLOOKUP", "XLOOKUP", "数据透视表"],
+    "Power BI": ["Power BI", "PowerBI"],
+    Tableau: ["Tableau"],
+    SPSS: ["SPSS"],
+    PPT: ["PPT", "PowerPoint"],
+    Figma: ["Figma"],
+    Axure: ["Axure"],
+    "R 语言": ["R语言", "R 语言"],
+    "数据可视化": ["数据可视化"],
+    "用户访谈": ["用户访谈"],
+    "文案写作": ["文案写作", "文案撰写"],
+    "视频剪辑": ["视频剪辑", "剪映", "Premiere"],
+  };
+
+  const toNumber = (raw) => chineseNumber[raw] ?? Number(raw);
+  const unique = (items) => [...new Set(items)];
+  const normalizeName = (value) => String(value ?? "").trim().toLowerCase().replace(/\s+/gu, "");
+  const toHalfWidth = (value) => value.replace(/[０-９]/gu, (digit) => String.fromCharCode(digit.charCodeAt(0) - 0xfee0));
+
+  function slices(jd) {
+    return jd.split(/[\n。；;！!]/u).flatMap((line) => (
+      line.split(/[，,](?!\s*(?:(?:周|星期|礼拜)[一二三四五六日天](?![个月周])|可协商|可调整|灵活安排))/u)
+    )).map((line) => line.trim()).filter(Boolean);
+  }
+
+  function readDays(text) {
+    const days = [...text.matchAll(/(?:周|星期|礼拜)?([一二三四五六日天])/gu)]
+      .map((match) => "周" + match[1].replace("天", "日"));
+    if (/[-–—~～至到]/u.test(text) && days.length === 2) {
+      const first = weekdays.indexOf(days[0]);
+      const last = weekdays.indexOf(days[1]);
+      return first <= last ? weekdays.slice(first, last + 1) : [];
+    }
+    return unique(days);
+  }
+
+  function readTime(lines) {
+    const candidates = { days: [], months: [], fixed: [] };
+    const ambiguous = new Set();
+    let chooseDays = false;
+    for (const original of lines) {
+      const line = toHalfWidth(original);
+      chooseDays ||= selectable.test(line);
+      const dayCount = line.match(dayCountRx) || line.match(reverseDayRx);
+      const fixedDays = line.match(fixedRx);
+      const monthCount = /实习|持续|时长|周期/u.test(line) && !/届|截止|发布|近几|过去|转正|薪资|月薪/u.test(line)
+        ? line.match(monthRx) : null;
+      if (datesOnly.test(line)) {
+        ambiguous.add("fixed");
+      } else if (flexible.test(line)) {
+        if (dayCount || /到岗|出勤|每周/u.test(line)) ambiguous.add("days");
+        if (fixedDays || /固定(?:日|到岗|出勤)|到岗日/u.test(line)) ambiguous.add("fixed");
+        if (monthCount || /实习时长|实习周期/u.test(line)) ambiguous.add("months");
+        continue;
+      }
+      if ((soft.test(line) && !minimum.test(line)) || cap.test(line)) continue;
+      if (dayCount) {
+        const value = toNumber(dayCount[1]);
+        if (Number.isInteger(value) && value > 0 && value <= 7) candidates.days.push({ value, quote: original });
+      }
+      if (monthCount) {
+        const value = toNumber(monthCount[1]);
+        if (value > 0 && value <= 36) candidates.months.push({ value, quote: original });
+      }
+      if (fixedDays && !/任选|选[一二两三四五六七0-9]|可选|或/u.test(line)) {
+        const value = readDays(fixedDays[1]);
+        if (value.length) candidates.fixed.push({ value, quote: original });
+      }
+    }
+    function pick(key) {
+      const list = candidates[key];
+      if (ambiguous.has(key) || new Set(list.map(({ value }) => JSON.stringify(value))).size > 1) return null;
+      return list[0] ?? null;
+    }
+    const fixed = pick("fixed");
+    const days = pick("days") ?? (fixed ? { value: fixed.value.length, quote: fixed.quote } : null);
+    return { days, months: pick("months"), fixed, chooseDays };
+  }
+
+  function contains(text, term) {
+    if (/^[\x00-\x7f]+$/u.test(term)) {
+      const safe = term.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
+      return new RegExp("(^|[^a-z0-9])" + safe + "([^a-z0-9]|$)", "iu").test(text);
+    }
+    return text.toLowerCase().includes(term.toLowerCase());
+  }
+
+  function readSkills(jd, skills) {
+    const known = new Map(Object.entries(commonSkills));
+    for (const skill of skills) {
+      const term = String(skill.name ?? "").trim();
+      if (term && ![...known.values()].flat().some((alias) => normalizeName(alias) === normalizeName(term))) {
+        known.set(term, [term]);
+      }
+    }
+    const mentions = new Map();
+    let section = "";
+    for (const rawLine of jd.split(/[\n。；;]/u)) {
+      const line = rawLine.trim();
+      if (/^(岗位职责|工作内容|你将负责|主要职责|福利|实习收获)/u.test(line)) section = "";
+      if (/^(任职要求|岗位要求|候选人要求|职位要求|岗位条件)/u.test(line)) section = "required";
+      if (/^(加分项|优先条件)/u.test(line)) section = "preferred";
+      for (const part of line.split(/[，,]/u)) {
+        if (deny.test(part)) continue;
+        const category = section === "preferred" || soft.test(part) ? "preferred" :
+          section === "required" || /掌握|熟练|精通|必须|具备|熟悉|要求会/u.test(part) ? "required" : "mentioned";
+        for (const [label, aliases] of known) {
+          if (!aliases.some((alias) => contains(part, alias))) continue;
+          const earlier = mentions.get(label);
+          if (!earlier || earlier.category === "mentioned" || category === "required") {
+            mentions.set(label, { category, quote: part.trim(), aliases });
+          }
+        }
+      }
+    }
+    return mentions;
+  }
+
+  function planCareer(result, interest, responsibility, duties, skillMatches, excluded, growthLine) {
+    let meaning;
+    if (responsibility) {
+      const skillText = skillMatches.length ? "可以核实实际任务中会怎样用到你已接触的 " + skillMatches.slice(0, 2).join("、") + "。" : "";
+      meaning = "JD 写到的「" + responsibility + "」能帮你检验自己是否愿意继续往「" + interest
+        + "」发展。" + skillText + "若能负责一项具体产出，之后可用脱敏成果说明你的贡献。";
+    } else if (excluded) {
+      meaning = "JD 显示「" + excluded + "」，对积累「" + interest
+        + "」的直接经历帮助可能有限。可以用这段经历了解相邻岗位，再与更贴近目标的机会比较。";
+    } else if (duties.length) {
+      meaning = "可以通过 JD 里的「" + duties[0] + "」了解实际工作方式。"
+        + (interest ? "这些任务能否帮助你往「" + interest + "」发展，还要看你具体负责什么。" : "可以用实际任务判断自己是否愿意继续探索这类岗位。");
+    } else {
+      meaning = "JD 还未写清日常职责和项目产出，暂时无法判断能为你的职业规划积累什么经历。";
+    }
+
+    let decision = "核实后再决定";
+    let tone = "caution";
+    let rationale;
+    let nextSteps;
+    if (result.status === "conflict") {
+      decision = "暂缓投递";
+      tone = "stop";
+      rationale = result.conflicts.join(" ") + "先判断能否解决这些冲突，再权衡成长机会。";
+      nextSteps = [
+        "问招聘方能否调整到岗日、起始时间或实习周期。",
+        "如果双方都无法调整，先找时间更合适的岗位，或等下一学期再考虑入职。",
+      ];
+    } else if (result.risks.length) {
+      rationale = "JD 提到费用或敏感材料，现有信息不足以确认其用途。";
+      nextSteps = [
+        "通过公司官网或公开招聘渠道核实岗位和材料要求。",
+        "核验清楚，再决定是否投递或接受录用。",
+      ];
+    } else if (result.status === "unknown") {
+      rationale = responsibility
+        ? "岗位职责和你的方向有交集，但到岗安排或实习时长还没确认。"
+        : "到岗安排或实习时长还没确认，也需要弄清你将承担的工作。";
+      nextSteps = [
+        ...result.questions.filter((question) => /到岗|周期/u.test(question)).slice(0, 2),
+        "确认具体任务和时间能配合课程后，再决定是否接受录用。",
+      ];
+    } else if (excluded && !responsibility) {
+      decision = "谨慎投入";
+      rationale = "已检查的时间条件初步适配，JD 所列工作和你希望积累的经历有明显差异。";
+      nextSteps = [
+        "问面试官有没有机会承担你目标方向的具体任务，并核对这类任务大概占多少时间。",
+        "在接受录用前，与职责更贴近职业目标的岗位比较。",
+      ];
+    } else if (responsibility && skillMatches.length
+      && (!result.requiredSkills.length || result.requiredSkills.some((skill) => skillMatches.includes(skill)))) {
+      decision = "优先考虑";
+      tone = "positive";
+      rationale = "已检查的时间条件初步适配，职责与你的目标方向有交集，也有技能证据可以带进面试。";
+      nextSteps = [
+        "可以先投递。简历中选一项与 JD 对应的课程或项目，说明你的贡献。",
+        growthLine
+          ? "接受录用前，确认实际负责的任务、带教反馈安排和可保留的脱敏成果。"
+          : "接受录用前，问清是否能独立负责具体产出、由谁反馈，并再次确认到岗安排。",
+      ];
+    } else {
+      rationale = "已检查的时间条件初步适配，职业方向、实际职责或技能证据还需要进一步对照。";
+      nextSteps = [
+        responsibility ? "找出与职责对应的课程或项目证据，向招聘方确认入岗门槛。" : "请招聘方举一个实习生每周会做的任务，再和你的目标比较。",
+        "接受录用前，确认项目分工、反馈安排和预计产出。",
+      ];
+    }
+    return { decision, tone, meaning, rationale, nextSteps };
+  }
+
+  function analyze(jd, profile, experience) {
+    const source = String(jd ?? "").trim();
+    const student = profile ?? {};
+    const skills = Array.isArray(student.skills) ? student.skills : [];
+    const daysAvailable = student.daysKnown===false?null:Array.isArray(student.days) ? unique(student.days.filter((day) => weekdays.includes(day))) : null;
+    const monthsAvailable = typeof student.months === "number" && Number.isFinite(student.months) ? student.months : null;
+    const lines = slices(source);
+    const time = readTime(lines);
+    const requiredDays = time.days?.value ?? null;
+    const requiredMonths = time.months?.value ?? null;
+    const fixedDays = time.fixed?.value ?? [];
+    const result = {
+      status: "unknown", summary: "", direction: "", growth: "", requiredDays, requiredMonths, fixedDays,
+      requiredSkills: [], preferredSkills: [], conflicts: [], matches: [], gaps: [], unknown: [], questions: [],
+      risks: [], evidence: [],
+    };
+    function evidence(sourceName, quote) {
+      if (quote && !result.evidence.some((item) => item.source === sourceName && item.quote === quote)) {
+        result.evidence.push({ source: sourceName, quote });
+      }
+    }
+    function missing(message, question) {
+      result.unknown.push(message);
+      if (question) result.questions.push(question);
+    }
+    function compare(condition, statement, jobQuote, userQuote) {
+      (condition ? result.matches : result.conflicts).push(statement);
+      evidence("JD 原文", jobQuote);
+      evidence("当前画像", userQuote);
+    }
+
+    if (requiredDays === null) missing("JD 未明确每周最低到岗天数。", "每周至少需要到岗几天？");
+    if (daysAvailable === null) missing("画像还没有填写可到岗工作日。");
+    const daysQuote = daysAvailable?.length ? daysAvailable.join("、") : "暂无可到岗日";
+    if (requiredDays !== null && daysAvailable !== null) {
+      compare(daysAvailable.length >= requiredDays,
+        `岗位每周至少到岗 ${requiredDays} 天，你可到岗 ${daysAvailable.length} 天。`,
+        time.days.quote, `可到岗日：${daysQuote}`);
+    }
+    if (fixedDays.length && daysAvailable !== null) {
+      const clashes = fixedDays.filter((day) => !daysAvailable.includes(day));
+      compare(!clashes.length, clashes.length
+        ? `固定到岗日冲突：${clashes.join("、")}。`
+        : "你的时间覆盖了 JD 列出的固定到岗日。",
+      time.fixed.quote, `可到岗日：${daysQuote}`);
+    } else if (requiredDays !== null && !time.chooseDays && !fixedDays.length) {
+      missing("JD 未说明固定到岗日。", "到岗日期可以自选吗？考试周能否调整？");
+    }
+    if (requiredMonths === null) missing("JD 未明确最低实习时长。", "最低实习周期是多久？");
+    if (monthsAvailable === null) missing("画像还没有填写可持续实习时间。");
+    if (requiredMonths !== null && monthsAvailable !== null) {
+      compare(monthsAvailable >= requiredMonths, `岗位至少实习 ${requiredMonths} 个月，你可持续 ${monthsAvailable} 个月。`,
+        time.months.quote, `可持续实习 ${monthsAvailable} 个月`);
+    }
+    const canCheckDays = requiredDays !== null && daysAvailable !== null
+      && (time.chooseDays || fixedDays.length >= requiredDays || weekdays.slice(0, 5).every((day) => daysAvailable.includes(day)));
+    result.status = result.conflicts.length ? "conflict"
+      : canCheckDays && requiredMonths !== null && monthsAvailable !== null ? "pass" : "unknown";
+    result.summary = {
+      conflict: "发现明确的时间冲突，确认招聘方能否调整后，再决定是否投递。",
+      pass: "已检查的时间条件初步适配。可继续了解具体职责、带教和能力要求。",
+      unknown: "仍有时间条件待确认。可以带着核实问题与招聘方沟通。",
+    }[result.status];
+
+    const skillMatches = [];
+    for (const [label, { category, quote, aliases }] of readSkills(source, skills)) {
+      if (category === "required") result.requiredSkills.push(label);
+      if (category === "preferred") result.preferredSkills.push(label);
+      const studentSkill = skills.find(({ name }) => [label, ...aliases].some((alias) => normalizeName(alias) === normalizeName(name)));
+      if (studentSkill?.evidence?.trim()) {
+        skillMatches.push(label);
+        result.matches.push(`${label} 有画像证据可对应。`);
+        evidence("当前画像", `${studentSkill.name}：${studentSkill.evidence}`);
+      } else if (studentSkill) {
+        missing(`${label} 已在画像中填写，可以补充课程、项目或作品证据。`);
+      } else if (category === "required") {
+        result.gaps.push(`画像暂缺 ${label} 的相关证据，可补充项目实例并核实岗位门槛。`);
+      } else if (category === "preferred") {
+        missing(`JD 将 ${label} 列为加分项，画像暂缺对应证据。`);
+      }
+      if (studentSkill || category !== "mentioned") evidence("JD 原文", quote);
+    }
+    if (result.gaps.length) result.questions.push("这些必备技能需要入岗即独立完成，还是接受课程项目基础？");
+    const interest = String(student.direction ?? "").trim();
+    const goals = interest.split(/[、，,/；;]+/u).map((goal) => goal.trim()).filter(Boolean);
+    const cues = unique([...goals, ...Object.entries(occupationCues).flatMap(([name, values]) => interest.includes(name) ? values : [])]);
+    const duties = lines.filter((line) => /职责|工作内容|负责|参与|协助|维护|制作/u.test(line)
+      && !/带教|候选人|任职要求|工作时间|出勤|到岗|不参与|不负责/u.test(line));
+    const matchDirection = (line) => cues.some((cue) => contains(line, cue));
+    const excludedDirection = (line) => /不涉及|不参与|不负责|不会接触|不包含/u.test(line) && matchDirection(line);
+    const responsibility = duties.find((line) => !excludedDirection(line) && matchDirection(line));
+    const excluded = lines.find(excludedDirection);
+    result.direction = responsibility ? `已看到与「${interest}」有交集的工作内容。`
+      : interest ? `现有职责描述暂无法确认与「${interest}」的重合程度。`
+        : "画像尚未填写职业方向，可先向招聘方了解岗位的日常任务。";
+    if (responsibility) {
+      evidence("JD 原文", responsibility);
+      evidence("当前画像", `感兴趣的方向：${interest}`);
+    }
+    if (!responsibility && interest) {
+      evidence("JD 原文", excluded || duties[0]);
+      evidence("当前画像", "感兴趣的方向：" + interest);
+    }
+    const growthLine = lines.find((line) => growthWords.test(line) && !deny.test(line));
+    result.growth = growthLine ? "JD 提到带教、反馈或项目责任，可以确认具体安排和实习生能参与的部分。"
+      : "目前还无法判断带教质量或能否留下可展示的成果。";
+    if (growthLine) evidence("JD 原文", growthLine);
+    else missing(result.growth);
+    result.questions.push("会参与哪个具体项目？谁提供反馈？能否保留脱敏成果？");
+
+    const riskLines = lines.filter((line) => riskWords.test(line) && !deny.test(line));
+    if (riskLines.length) {
+      result.risks.push("JD 含费用或敏感信息相关表述，建议通过企业官方招聘渠道核验。");
+      riskLines.forEach((quote) => evidence("JD 原文", quote));
+      result.questions.push("这项费用或材料有什么用途？能否在企业官方招聘渠道确认？");
+    }
+    if (experience?.quote?.trim()) {
+      evidence("历史经历 · 演示", experience.quote);
+      result.questions.push("历史分享中的任务、到岗和带教方式，现在这份岗位是否仍适用？");
+    }
+    result.careerPlan = planCareer(result, interest, responsibility, duties, skillMatches, excluded, growthLine);
+    return result;
+  }
+
+  function reply(question, result, experience, previousQuestion = "") {
+    const query = String(question ?? "").trim();
+    const topic = query.length <= 9 && /呢|那个|这个|具体|继续/u.test(query)
+      ? `${query} ${previousQuestion}` : query;
+    const messages = [];
+    if (/职业(?:发展|方向|规划)|未来(?:发展|求职)|对我(?:有什么|有何|有多大)(?:帮助|意义)|(?:这份|这个)(?:实习|岗位).{0,8}(?:意义|帮助|值不值得)|值(?:得|不值得).{0,8}(?:去|投|做|接)|(?:要不|该不)(?:要|该)?(?:去|投|做|接)|去不去|投不投|(?:建议|推荐|应该)(?:我|现在|先)?(?:去|投|做|接)|(?:是否|需不需要)(?:要|应该)?(?:去|投|做|接)|接受(?:这份|这个|录用|offer)/iu.test(topic) && result.careerPlan) {
+      const plan = result.careerPlan;
+      messages.push("建议：" + plan.decision + "。", plan.meaning, plan.rationale, ...plan.nextSteps);
+    } else if (/学长|学姐|带教|成长|经历|含金量|收获|成果|项目价值/u.test(topic)) {
+      messages.push(result.growth);
+      if (experience?.quote?.trim()) messages.push(`历史经历中提到「${experience.quote}」。这是一条演示分享，当前安排请向招聘方核实。`);
+      messages.push("可以问：由谁带教？多久反馈一次？实习生可以独立完成哪部分工作？");
+    } else if (/技能|能力|准备|补齐|sql|python|excel|会什么|怎么学/iu.test(topic)) {
+      messages.push(...(result.gaps.length ? result.gaps.slice(0, 3) : ["当前画像和 JD 暂未显示明确的必备技能证据缺口。"]));
+      messages.push("建议整理一个与你目标岗位相关的课程或项目案例，准备说明你做了什么、用了什么工具、产出了什么。");
+    } else if (/到岗|时间|上课|冲突|几天|几个月|时长|周期|什么时候/u.test(topic)) {
+      messages.push(...(result.conflicts.length ? result.conflicts : [result.summary]));
+      messages.push(...result.questions.filter((item) => /到岗|周期/u.test(item)).slice(0, 2));
+    } else if (/收费|风险|是真|靠谱吗|押金|保证金|核验/u.test(topic)) {
+      messages.push(...(result.risks.length ? result.risks : ["现有 JD 无法核实招聘真实性。"]));
+      messages.push("建议核对公司官网或招聘平台原帖。遇到要求付费或提交敏感信息时，先向企业公开招聘渠道确认。");
+    } else {
+      messages.push(result.summary, result.direction, ...result.questions.slice(0, 2));
+    }
+    return unique(messages).join("\n\n");
+  }
+
+  const api = { analyze, reply };
+  root.InternAnalysis = api;
+  if (typeof module === "object" && module.exports) module.exports = api;
+})(globalThis);
+
+  </script>
+  <script>
+  'use strict';
+  const fixtures = {"profile":{"career_interests":["商业分析","数据分析"],"skills":[{"name":"Python","evidence":"用 Pandas 清洗课程调查数据，并用图表汇报结果。"},{"name":"SQL","evidence":"在数据库课程项目中用 JOIN 和 GROUP BY 汇总交易记录。"},{"name":"Excel","evidence":""}],"available_weekdays":["周一","周三","周五"],"available_months":3,"preferences":["有带教反馈","能参与真实项目"]},"jobs":[{"job_id":"job_demo_growth","title":"商业分析实习生","company":"虚构演示企业 · 澄数","city":"上海","jd_text":"【虚构演示 JD】商业分析实习生\n岗位职责：参与业务数据分析和周报，协助维护指标看板。\n任职要求：掌握 SQL 和 Excel。有 Python 经验优先。\n每周至少到岗 3 天，固定到岗日：周一、周三、周五。持续实习至少 3 个月。\n实习收获：由分析师带教，参与指标复盘。"},{"job_id":"job_demo_conflict","title":"数据分析实习生","company":"虚构演示企业 · 沪数","city":"上海","jd_text":"【虚构演示 JD】数据分析实习生\n工作内容：负责清洗数据、制作可视化报表。\n任职要求：掌握 Python、SQL 和 Tableau。\n每周至少到岗 5 天，固定到岗周一至周五。至少实习 3 个月。"},{"job_id":"job_demo_unknown","title":"产品运营实习生","company":"虚构演示企业 · 青格","city":"上海","jd_text":"【虚构演示 JD】产品运营实习生\n岗位职责：协助活动策划和用户访谈，整理访谈记录。\n时间可协商，具体到岗安排待面试沟通。"}],"experiences":[{"experience_id":"experience_demo_growth","job_id":"job_demo_growth","author":"学姐小陈（演示）","internship_time":"虚构案例 · 2026 年暑期","tasks":"每周整理运营数据并复核指标口径，第一次出报表有人一起检查。","mentoring":"导师曾约每周一次短会复盘，有活动时也遇到临时到岗需求。","takeaways":"学会先写指标定义，再核对报表。","status":"published","is_demo":true},{"experience_id":"experience_demo_unlinked","job_id":null,"author":"学长小李（演示）","internship_time":"虚构案例 · 2026 年暑期","tasks":"整理调研表和活动复盘，未保存当时的招聘描述。","mentoring":"","takeaways":"","status":"published","is_demo":true}]};
+  const days = ['周一','周二','周三','周四','周五','周六','周日'];
+  const sampleIndex = {growth: 0, conflict: 1, unknown: 2};
+  const statusLabels = {pass:'已检查的硬条件初步相符',conflict:'有明确硬条件冲突',unknown:'硬条件待核实'};
+  const sharedMode=window.parent!==window;
+  let activeSharedProfile=null;
+  let assistantPanel='chat';
+  const profile = {
+    daysKnown:true,
+    direction: fixtures.profile.career_interests.join('、'),
+    skills: fixtures.profile.skills,
+    days: fixtures.profile.available_weekdays,
+    months: fixtures.profile.available_months,
+  };
+  let version = 1;
+  let activeResult = null;
+  let activeExperience = null;
+  let previousQuestion = '';
+  const $ = id => document.getElementById(id);
+  const put = (id, value) => { $(id).textContent = value; };
+
+  function showList(id, items, emptyText = '暂无') {
+    $(id).replaceChildren();
+    for (const item of items.length ? items : [emptyText]) {
+      const row = document.createElement('li');
+      row.textContent = item;
+      $(id).append(row);
+    }
+  }
+
+  function switchAssistantPanel(name){
+    assistantPanel=name;
+    if(!sharedMode)return;
+    for(const [id,panel] of [['chat','chat'],['analysis','report'],['assistant-materials','materials']])$(id).hidden=panel!==name;
+    document.querySelectorAll('[data-assistant-tab]').forEach(el=>el.setAttribute('aria-selected',String(el.dataset.assistantTab===name)));
+  }
+  function showDetailedReport(result,jd){
+    let host=$('detailed-report');
+    if(!host){host=document.createElement('section');host.id='detailed-report';host.className='detail-report';$('analysis').append(host);}
+    host.replaceChildren();
+    const title=document.createElement('h3');title.textContent='逐项看懂：要求、依据与下一步';host.append(title);
+    const report=InternDetailedReport.build(result,profile,activeSharedProfile,jd);
+    for(const row of report.dimensions){
+      const card=document.createElement('section');card.className='detail-dimension';
+      const heading=document.createElement('header'),h=document.createElement('h4'),badge=document.createElement('span');h.textContent=row.title;badge.textContent=row.status;badge.className='detail-status';heading.append(h,badge);card.append(heading);
+      const list=document.createElement('dl');for(const [label,text] of [['岗位要求',row.requirement],['当前画像依据',row.evidence],['怎样理解与行动',row.action]]){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=text;list.append(dt,dd);}card.append(list);host.append(card);
+    }
+    for(const item of report.nextSteps){const box=document.createElement('div'),h=document.createElement('b'),p=document.createElement('p');box.className='report-next';h.textContent=item.title;p.textContent=item.text;box.append(h,p);host.append(box);}
+    const note=document.createElement('p');note.className='report-boundary';note.textContent='分析来自当前画像与JD的本地规则对照。经历为用户自述，岗位与实际带教需核验；这些结果不代表录用概率。';host.append(note);
+  }
+  function showProfile() {
+    put('version', sharedMode&&!activeSharedProfile?'待建立':'版本 ' + version);
+    put('profile-source',sharedMode?(activeSharedProfile?(activeSharedProfile.is_demo?'当前示例画像 · 已同步':activeSharedProfile.confirmation_status==='draft'?'当前个人草稿 · 已同步':'当前个人画像 · 已同步'):'尚未建立画像'):'独立演示画像');
+    put('profile-direction', profile.direction || '仍在探索');
+    put('profile-days', profile.daysKnown===false?'尚未明确':profile.days.join('、') || '暂无可到岗日');
+    put('profile-months', profile.months === null ? '未填写' : profile.months + ' 个月');
+    showList('profile-skills', profile.skills.map(skill => (skill.displayName||skill.name) + ' · ' + (skill.evidence || '待补证据')), '暂无技能证据');
+  }
+
+  function setStale(stale) {
+    $('stale').hidden = !stale;
+    $('question').disabled = stale;
+    $('ask').disabled = stale;
+    for (const button of document.querySelectorAll('.suggestions button')) button.disabled = stale;
+  }
+
+  function loadSample(selected, analyzeNow = false) {
+    const sample = fixtures.jobs[sampleIndex[selected]];
+    $('jd').value = sample ? sample.jd_text : '';
+    $('source').value = '';
+    $('job-error').hidden = true;
+    if (analyzeNow && sample) runAnalysis();
+    else if (activeResult) setStale(true);
+  }
+
+  function selectedExperience(jd) {
+    if (jd !== fixtures.jobs[0].jd_text.trim()) return window.__communityExperience ? {title:'社区经历（演示/用户投稿）', quote:window.__communityExperience} : null;
+    const experience = fixtures.experiences[0];
+    return {title: '学姐小陈（虚构历史经历）', quote: experience.mentoring};
+  }
+
+  function showCareerPlan(plan) {
+    put('career-decision', plan.decision);
+    $('career-decision').dataset.tone = plan.tone;
+    put('career-rationale', plan.rationale);
+    put('career-meaning', plan.meaning);
+    showList('career-next-steps', plan.nextSteps);
+    $('career-plan').hidden = false;
+  }
+
+  function runAnalysis() {
+    const jd = $('jd').value.trim();
+    const source = $('source').value.trim();
+    if (!jd) return;
+    if (source && !/^https?:\/\//i.test(source)) {
+      put('job-error', '来源链接请填写以 http:// 或 https:// 开头的网址。');
+      $('job-error').hidden = false;
+      return;
+    }
+    $('job-error').hidden = true;
+    activeExperience = selectedExperience(jd);
+    activeResult = InternAnalysis.analyze(jd, profile, activeExperience);
+    const result = activeResult;
+    if (!source) {
+      result.unknown.push('未记录招聘页面链接。');
+    } else {
+      result.evidence.push({source:'岗位来源 · 用户填写', quote:source});
+    }
+    const requirements = [
+      result.requiredDays === null ? '到岗频率待核实' : '每周至少 ' + result.requiredDays + ' 天',
+      result.requiredMonths === null ? '实习周期待核实' : '至少 ' + result.requiredMonths + ' 个月',
+    ];
+    if (result.fixedDays.length) requirements.push('固定 ' + result.fixedDays.join('、'));
+    if (result.requiredSkills.length) requirements.push('必备技能 ' + result.requiredSkills.join('、'));
+    if (result.preferredSkills.length) requirements.push('加分技能 ' + result.preferredSkills.join('、'));
+    put('requirement-summary', requirements.join(' · '));
+    $('verdict').dataset.state = result.status;
+    put('status', statusLabels[result.status]);
+    put('summary', result.summary);
+    put('analysis-version', '使用画像 v' + version);
+    showCareerPlan(result.careerPlan);
+    showDetailedReport(result,jd);
+    put('result-direction', result.direction);
+    put('growth', result.growth);
+    showList('matches', result.matches, '暂未找到明确的适配证据。');
+    showList('gaps', result.gaps, '暂未发现需要补充的必备技能证据。');
+    showList('unknown', result.unknown, '暂未发现缺失的条件。');
+    showList('questions', result.questions, '可向招聘方核对 JD 和最新安排。');
+    showList('conflicts', result.conflicts);
+    $('conflict-area').hidden = !result.conflicts.length;
+    showList('risks', result.risks);
+    $('risk-area').hidden = !result.risks.length;
+    $('evidence').replaceChildren();
+    for (const item of result.evidence) {
+      const quote = document.createElement('blockquote');
+      const label = document.createElement('div');
+      const text = document.createElement('p');
+      label.className = 'source';
+      label.textContent = item.source;
+      text.textContent = item.quote;
+      quote.append(label, text);
+      $('evidence').append(quote);
+    }
+    $('analysis').hidden = false;
+    $('chat').hidden = false;
+    $('messages').replaceChildren();
+    if(document.body.classList.contains('assistant-embed')){
+      const greeting=document.createElement('p');greeting.className='message assistant';
+      greeting.textContent='已读取当前岗位分析。你可以继续问适配点、技能缺口、到岗冲突或面试准备。';
+      $('messages').append(greeting);
+    }
+    previousQuestion = '';
+    setStale(false);
+    if(sharedMode)switchAssistantPanel(assistantPanel);
+  }
+
+  function ask(question) {
+    if ($('question').disabled || !question.trim()) return;
+    let answer;
+    if (activeResult) {
+      answer = InternAnalysis.reply(question, activeResult, activeExperience, previousQuestion);
+    } else {
+      const q=question.toLowerCase();
+      if (/技能|补什么|能力/.test(question)) {
+        const names=(profile.skills||[]).map(x=>x.name).filter(Boolean);
+        answer=names.length?`目前画像记录的技能有：${names.join('、')}。先区分“学过”和“实际做过”：建议优先补充能用课程项目、实习或比赛任务证明的技能。把具体 JD 粘贴到下方并点击“结合画像分析”，我可以进一步比较岗位要求与现有证据。`:'我还没有读取到完整的技能证据。你可以先在左侧完成画像，或把具体 JD 粘贴到下方，再结合岗位要求判断需要补哪些技能。';
+      } else if (/简历/.test(question)) {
+        answer='简历建议围绕“任务—方法—结果”写：先说明你本人负责什么，再写使用的工具或分析方法，最后写可核验的产出。没有量化结果时，不要编造数字。你也可以在个人中心填写经历并选择简历版式。';
+      } else if (/面试|面试题/.test(question)) {
+        answer='准备面试时，先准备三类材料：一是岗位相关经历，二是你亲自完成任务的过程，三是遇到问题时如何判断和解决。把 JD 粘贴到下方分析后，我可以把这些准备点进一步对应到具体岗位。';
+      } else if (/适合|岗位|实习|jd/.test(question.toLowerCase())) {
+        answer='要判断某份实习是否适合你，请把招聘 JD 粘贴到下方“岗位描述”，点击“结合画像分析”。我会结合你的画像，拆解适配点、技能缺口、时间冲突和需要向招聘方核实的问题。';
+      } else {
+        answer='我可以先回答通用的求职准备问题；如果要判断某份实习是否适合你，请把 JD 粘贴到下方并点击“结合画像分析”，之后我会基于岗位要求和你的画像继续追问。';
+      }
+    }
+    for (const [role, name, text] of [['user','我',question], ['assistant','职达助手',answer]]) {
+      const message = document.createElement('p');
+      message.className = 'message ' + role;
+      const label = document.createElement('strong');
+      label.textContent = name + '　';
+      message.append(label, document.createTextNode(text));
+      $('messages').append(message);
+    }
+    previousQuestion = question;
+    $('question').value = '';
+  }
+
+  for (const day of days) {
+    const label = document.createElement('label');
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.name = 'days';
+    checkbox.value = day;
+    checkbox.checked = profile.days.includes(day);
+    label.append(checkbox, document.createTextNode(day));
+    $('days-edit').append(label);
+  }
+  $('direction-edit').value = profile.direction;
+  $('months-edit').value = profile.months ?? '';
+  $('skills-edit').value = profile.skills.map(skill => skill.name + '：' + skill.evidence).join('\n');
+  $('profile-form').addEventListener('submit', event => {
+    event.preventDefault();
+    if(sharedMode){parent.postMessage({source:'internzhida-b',type:'edit-profile'},location.origin);return;}
+    profile.direction = $('direction-edit').value.trim();
+    profile.months = $('months-edit').value === '' ? null : $('months-edit').valueAsNumber;
+    profile.days = new FormData(event.currentTarget).getAll('days');
+    profile.skills = $('skills-edit').value.split(/\r?\n/).map(line => {
+      const separator = line.search(/[:：]/);
+      return separator < 0 ? {name:line.trim(), evidence:''}
+        : {name:line.slice(0,separator).trim(), evidence:line.slice(separator+1).trim()};
+    }).filter(skill => skill.name);
+    version += 1;
+    $('profile-edit').open = false;
+    showProfile();
+    if (activeResult) setStale(true);
+  });
+  $('job-form').addEventListener('submit', event => { event.preventDefault(); runAnalysis();if(sharedMode)switchAssistantPanel('report'); });
+  $('sample').addEventListener('change', event => loadSample(event.target.value, event.target.value !== 'custom'));
+  $('jd').addEventListener('input', () => { if (activeResult) setStale(true); });
+  $('source').addEventListener('input', () => { if (activeResult) setStale(true); });
+  $('chat-form').addEventListener('submit', event => { event.preventDefault(); ask($('question').value.trim()); });
+  for (const button of document.querySelectorAll('.suggestions button')) button.addEventListener('click', () => ask(button.textContent));
+  // Intern职达统一入口：接收A模块的已确认画像及C社区选中的岗位/经历。
+  function applySharedProfile(raw) {
+    if(raw!==null&&typeof raw!=='object')return;
+    activeSharedProfile=raw?structuredClone(raw):null;
+    raw=raw||{};
+    const weekdayMap = {monday:'周一',tuesday:'周二',wednesday:'周三',thursday:'周四',friday:'周五',saturday:'周六',sunday:'周日'};
+    const interests = Array.isArray(raw.career_interests) ? raw.career_interests : [];
+    const skills = Array.isArray(raw.skills) ? raw.skills : [];
+    profile.direction = interests.map(x => ({primary_buy:'一级买方',primary_sell:'一级卖方',secondary_buy:'二级买方',secondary_sell:'二级卖方',internet:'互联网',consulting:'咨询',audit_tax:'审计与税务',marketing:'市场营销',operations:'运营',hr:'人力资源',other:'其他'}[x] || x)).join('、') || '仍在探索';
+    profile.daysKnown=raw.field_status?.available_weekdays==='answered';
+    profile.days = (raw.available_weekdays || []).map(x => weekdayMap[x] || x).filter(x => days.includes(x));
+    profile.months = Number.isFinite(raw.available_months) ? raw.available_months : null;
+    profile.skills = skills.map(x => { const refs = Array.isArray(x.evidence_refs) ? x.evidence_refs : []; const evidence = (raw.experiences || []).filter(e => refs.includes(e.experience_id)).map(e => [e.own_tasks,e.outcome].filter(Boolean).join('；')).filter(Boolean).join('；'); const canonical=({excel:'Excel',python:'Python',sql:'SQL',ppt:'PPT',powerbi:'Power BI',tableau:'Tableau',spss:'SPSS'})[x.skill_id]||String(x.name||x.skill_id||'未命名技能').split(/[/／]/)[0].trim();return {name:canonical,displayName:x.name||canonical,source_skill_id:x.skill_id,evidence:evidence||x.evidence||''}; });
+    version = Number.isInteger(raw.profile_version) ? raw.profile_version : version + 1;
+    $('direction-edit').value=profile.direction;
+    $('months-edit').value=profile.months??'';
+    $('skills-edit').value=profile.skills.map(skill=>skill.name+'：'+skill.evidence).join('\n');
+    $('days-edit').querySelectorAll('input').forEach(el=>{el.checked=profile.daysKnown&&profile.days.includes(el.value)});
+    showProfile();
+    if (activeResult && $('jd').value.trim()) runAnalysis();
+  }
+  window.addEventListener('message', event => {
+    if (event.origin !== location.origin || !event.data || event.data.source !== 'internzhida-shell'||event.source!==window.parent) return;
+    if (event.data.type === 'profile') applySharedProfile(event.data.profile);
+    if (event.data.type === 'analyze-job') {
+      const job = event.data.job || {};
+      $('sample').value = 'custom';
+      $('jd').value = job.jd_text || job.description || '';
+      $('source').value = job.source || '';
+      if (event.data.experience) {
+        window.__communityExperience = event.data.experience;
+        activeExperience = {title:'社区经历（演示/用户投稿）', quote:event.data.experience};
+      }
+      runAnalysis();
+      if(sharedMode)switchAssistantPanel('report');
+      document.getElementById('analysis').scrollIntoView({behavior:'smooth',block:'start'});
+    }
+  });
+  if(sharedMode){
+    $('assistant-tabs').hidden=false;document.querySelectorAll('[data-assistant-tab]').forEach(el=>el.addEventListener('click',()=>switchAssistantPanel(el.dataset.assistantTab)));
+    $('profile-edit').hidden=true;
+    $('edit-shared-profile').hidden=false;
+    $('edit-shared-profile').addEventListener('click',()=>parent.postMessage({source:'internzhida-b',type:'edit-profile'},location.origin));
+    profile.direction='';profile.skills=[];profile.days=[];profile.daysKnown=false;profile.months=null;version=0;
+  }
+  showProfile();
+  loadSample('growth', true);
+  if(sharedMode){switchAssistantPanel('chat');}
+  if(sharedMode)parent.postMessage({source:'internzhida-b',type:'profile-ready'},location.origin);
+  if(document.body.classList.contains('assistant-embed')){
+    document.getElementById('chat-heading').textContent='职业助手';
+    const greeting=document.createElement('p');greeting.className='message assistant';greeting.textContent='你好！我是你的职业助手。可以问我岗位选择、实习准备、简历优化或面试技巧。';document.getElementById('messages').append(greeting);
+  }
+  </script>
+</body>
+</html>

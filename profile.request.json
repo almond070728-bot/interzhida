@@ -1,0 +1,126 @@
+{
+  "profile": {
+    "schema_version": "profile-v1-draft",
+    "user_id": "student-a",
+    "profile_version": 1,
+    "is_demo": false,
+    "institution": "上海财经大学",
+    "major": "信息管理与信息系统",
+    "grade": "本科二年级",
+    "graduation_date": null,
+    "has_internship_experience": false,
+    "questionnaire_route": "starter",
+    "career_interests": [
+      "business_analysis"
+    ],
+    "target_field_familiarity": {
+      "business_analysis": "unfamiliar"
+    },
+    "exploration_state": "exploring",
+    "activity_interests": {
+      "data_analysis": "interested",
+      "industry_research": "interested",
+      "content_planning": "neutral",
+      "client_communication": "unfamiliar",
+      "coordination": "neutral",
+      "process_improvement": "unfamiliar"
+    },
+    "skills": [
+      {
+        "name": "Excel／数据报表",
+        "usage_state": "used_independently",
+        "source_type": "self_report",
+        "evidence_refs": [
+          "demo_course_001"
+        ],
+        "user_confirmed": false,
+        "skill_id": "excel"
+      }
+    ],
+    "experiences": [
+      {
+        "experience_id": "demo_course_001",
+        "experience_type": "course_project",
+        "title": "课程数据分析作业",
+        "own_tasks": "整理课程提供的数据，制作透视表并说明几个指标的变化。",
+        "tools": [
+          "Excel"
+        ],
+        "participation_mode": "independent",
+        "outcome": "提交了一份课程报告。",
+        "feedback": null,
+        "source_type": "self_report",
+        "user_confirmed": false
+      }
+    ],
+    "development_goals": [
+      {
+        "type": "explore_field",
+        "description": "了解商业分析岗位的实际工作。"
+      },
+      {
+        "type": "apply_knowledge",
+        "description": "参与一次真实业务指标分析。"
+      }
+    ],
+    "preferences": {
+      "selected": [
+        "relevant_tasks",
+        "mentoring_feedback"
+      ],
+      "priority_order": []
+    },
+    "earliest_start_date": null,
+    "available_weekdays": [
+      "monday",
+      "wednesday",
+      "friday"
+    ],
+    "available_months": 3,
+    "schedule_flexibility": "fixed",
+    "current_internship_end_date": null,
+    "commute_limit_minutes": 60,
+    "departure_area": null,
+    "work_modes": [
+      "onsite",
+      "hybrid"
+    ],
+    "hard_constraints": [],
+    "information_needs": [
+      "understand_job_tasks",
+      "map_experience_to_jobs"
+    ],
+    "task_confidence": [],
+    "experience_reflection": null,
+    "field_status": {
+      "learning_background": "answered",
+      "graduation_date": "unknown",
+      "has_internship_experience": "answered",
+      "career_interests": "answered",
+      "target_field_familiarity": "answered",
+      "activity_interests": "answered",
+      "skills": "answered",
+      "experiences": "answered",
+      "development_goals": "answered",
+      "preferences": "answered",
+      "earliest_start_date": "unknown",
+      "available_weekdays": "answered",
+      "available_months": "answered",
+      "schedule_flexibility": "answered",
+      "current_internship_end_date": "skipped",
+      "commute_limit_minutes": "answered",
+      "departure_area": "skipped",
+      "work_modes": "answered",
+      "hard_constraints": "unknown",
+      "information_needs": "answered",
+      "task_confidence": "skipped",
+      "experience_reflection": "skipped"
+    },
+    "confirmation_status": "confirmed",
+    "updated_at": "2026-12-04T10:00:00+08:00",
+    "avatar_preferences": {
+      "preset_id": "analyst",
+      "nickname": "小析"
+    }
+  }
+}

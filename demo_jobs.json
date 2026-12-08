@@ -1,0 +1,420 @@
+[
+  {
+    "id": "job-pb-01",
+    "title": "投资分析实习生",
+    "company": "虚构演示企业·启明创投",
+    "mark": "投",
+    "category": "一级买方",
+    "career": "primary_buy",
+    "district": "上海·徐汇",
+    "days": 3,
+    "months": 3,
+    "pay": 180,
+    "pay_unit": "元/天",
+    "skills": [
+      "excel",
+      "research",
+      "financial_model"
+    ],
+    "activities": [
+      "deal_sourcing",
+      "industry_research",
+      "financial_analysis",
+      "due_diligence"
+    ],
+    "description": "协助筛选项目、整理行业资料和企业经营数据。",
+    "tasks": [
+      "整理项目资料与行业信息",
+      "协助核对财务数据和商业模式",
+      "参与项目讨论并记录待核实事项"
+    ],
+    "unknown": [
+      "岗位实际工作安排需与招聘方核实",
+      "带教和实习生独立负责范围需进一步确认"
+    ],
+    "mentoring": null,
+    "date": "2026-12-06",
+    "is_demo": true,
+    "source": "项目虚构演示岗位"
+  },
+  {
+    "id": "job-ps-01",
+    "title": "投行项目实习生",
+    "company": "虚构演示企业·远川证券",
+    "mark": "投",
+    "category": "一级卖方",
+    "career": "primary_sell",
+    "district": "上海·浦东",
+    "days": 4,
+    "months": 3,
+    "pay": 160,
+    "pay_unit": "元/天",
+    "skills": [
+      "ppt",
+      "excel",
+      "financial_model"
+    ],
+    "activities": [
+      "financial_analysis",
+      "valuation",
+      "due_diligence",
+      "project_execution"
+    ],
+    "description": "协助项目材料制作、财务数据整理和尽调工作。",
+    "tasks": [
+      "整理项目底稿与基础材料",
+      "协助财务分析和估值资料收集",
+      "跟进项目组工作安排"
+    ],
+    "unknown": [
+      "岗位实际工作安排需与招聘方核实",
+      "带教和实习生独立负责范围需进一步确认"
+    ],
+    "mentoring": null,
+    "date": "2026-12-06",
+    "is_demo": true,
+    "source": "项目虚构演示岗位"
+  },
+  {
+    "id": "demo-finance-05",
+    "title": "基金研究实习生",
+    "company": "虚构演示企业·澄明基金",
+    "mark": "基",
+    "category": "二级买方",
+    "career": "secondary_buy",
+    "district": "上海·陆家嘴",
+    "days": 5,
+    "months": 6,
+    "pay": 200,
+    "pay_unit": "元/天",
+    "skills": [
+      "wind",
+      "excel",
+      "industry_research"
+    ],
+    "activities": [
+      "investment_research",
+      "industry_research",
+      "financial_analysis",
+      "portfolio_analysis"
+    ],
+    "description": "跟踪上市公司和行业数据，协助形成投资研究观点。",
+    "tasks": [
+      "跟踪公司公告与行业数据",
+      "维护研究数据库",
+      "协助撰写投资研究材料"
+    ],
+    "unknown": [
+      "岗位实际工作安排需与招聘方核实",
+      "带教和实习生独立负责范围需进一步确认"
+    ],
+    "mentoring": null,
+    "date": "2026-12-06",
+    "is_demo": true,
+    "source": "项目虚构演示岗位"
+  },
+  {
+    "id": "job-ss-01",
+    "title": "券商行业研究实习生",
+    "company": "虚构演示企业·海岳证券",
+    "mark": "券",
+    "category": "二级卖方",
+    "career": "secondary_sell",
+    "district": "上海·浦东",
+    "days": 3,
+    "months": 3,
+    "pay": 150,
+    "pay_unit": "元/天",
+    "skills": [
+      "wind",
+      "excel",
+      "research"
+    ],
+    "activities": [
+      "industry_research",
+      "investment_research",
+      "research_writing",
+      "market_tracking"
+    ],
+    "description": "跟踪行业与上市公司动态，整理财务数据并协助撰写报告。",
+    "tasks": [
+      "收集行业和公司公开资料",
+      "整理财务数据与跟踪表",
+      "参与研究报告制作"
+    ],
+    "unknown": [
+      "岗位实际工作安排需与招聘方核实",
+      "带教和实习生独立负责范围需进一步确认"
+    ],
+    "mentoring": null,
+    "date": "2026-12-06",
+    "is_demo": true,
+    "source": "项目虚构演示岗位"
+  },
+  {
+    "id": "job-it-01",
+    "title": "产品分析实习生",
+    "company": "虚构演示企业·星河科技",
+    "mark": "产",
+    "category": "互联网",
+    "career": "internet",
+    "district": "上海·杨浦",
+    "days": 4,
+    "months": 3,
+    "pay": 180,
+    "pay_unit": "元/天",
+    "skills": [
+      "sql",
+      "excel",
+      "product_analysis"
+    ],
+    "activities": [
+      "product_research",
+      "user_research",
+      "data_analysis",
+      "product_design"
+    ],
+    "description": "参与产品数据分析、竞品研究和用户反馈整理。",
+    "tasks": [
+      "整理产品核心指标",
+      "开展竞品功能对比",
+      "归纳用户反馈并提出待验证问题"
+    ],
+    "unknown": [
+      "岗位实际工作安排需与招聘方核实",
+      "带教和实习生独立负责范围需进一步确认"
+    ],
+    "mentoring": null,
+    "date": "2026-12-06",
+    "is_demo": true,
+    "source": "项目虚构演示岗位"
+  },
+  {
+    "id": "job-co-01",
+    "title": "商业分析实习生",
+    "company": "虚构演示企业·知行咨询",
+    "mark": "商",
+    "category": "咨询",
+    "career": "consulting",
+    "district": "上海·静安",
+    "days": 4,
+    "months": 3,
+    "pay": 200,
+    "pay_unit": "元/天",
+    "skills": [
+      "ppt",
+      "excel",
+      "sql",
+      "research"
+    ],
+    "activities": [
+      "problem_solving",
+      "industry_research",
+      "data_analysis",
+      "presentation"
+    ],
+    "description": "支持客户项目研究、数据分析和汇报材料制作。",
+    "tasks": [
+      "搜集行业与企业资料",
+      "整理分析数据和访谈记录",
+      "协助制作项目汇报材料"
+    ],
+    "unknown": [
+      "岗位实际工作安排需与招聘方核实",
+      "带教和实习生独立负责范围需进一步确认"
+    ],
+    "mentoring": null,
+    "date": "2026-12-06",
+    "is_demo": true,
+    "source": "项目虚构演示岗位"
+  },
+  {
+    "id": "job-au-01",
+    "title": "审计实习生",
+    "company": "虚构演示企业·立信示例所",
+    "mark": "审",
+    "category": "审计与税务",
+    "career": "audit_tax",
+    "district": "上海·黄浦",
+    "days": 4,
+    "months": 2,
+    "pay": 130,
+    "pay_unit": "元/天",
+    "skills": [
+      "excel",
+      "accounting",
+      "audit"
+    ],
+    "activities": [
+      "accounting",
+      "audit_testing",
+      "data_analysis",
+      "process_improvement"
+    ],
+    "description": "协助审计底稿整理、凭证抽查和财务数据核对。",
+    "tasks": [
+      "整理审计资料和底稿",
+      "核对凭证及基础数据",
+      "记录异常并提交复核"
+    ],
+    "unknown": [
+      "岗位实际工作安排需与招聘方核实",
+      "带教和实习生独立负责范围需进一步确认"
+    ],
+    "mentoring": null,
+    "date": "2026-12-06",
+    "is_demo": true,
+    "source": "项目虚构演示岗位"
+  },
+  {
+    "id": "job-ma-01",
+    "title": "市场研究实习生",
+    "company": "虚构演示企业·青禾消费",
+    "mark": "市",
+    "category": "市场营销",
+    "career": "marketing",
+    "district": "上海·徐汇",
+    "days": 3,
+    "months": 3,
+    "pay": 150,
+    "pay_unit": "元/天",
+    "skills": [
+      "ppt",
+      "marketing",
+      "research"
+    ],
+    "activities": [
+      "market_research",
+      "consumer_insight",
+      "campaign_planning",
+      "brand_communication"
+    ],
+    "description": "参与消费者调研、竞品分析和营销活动复盘。",
+    "tasks": [
+      "整理市场和竞品信息",
+      "协助分析消费者反馈",
+      "参与营销活动复盘"
+    ],
+    "unknown": [
+      "岗位实际工作安排需与招聘方核实",
+      "带教和实习生独立负责范围需进一步确认"
+    ],
+    "mentoring": null,
+    "date": "2026-12-06",
+    "is_demo": true,
+    "source": "项目虚构演示岗位"
+  },
+  {
+    "id": "job-op-01",
+    "title": "用户运营实习生",
+    "company": "虚构演示企业·云帆网络",
+    "mark": "用",
+    "category": "运营",
+    "career": "operations",
+    "district": "上海·长宁",
+    "days": 4,
+    "months": 3,
+    "pay": 140,
+    "pay_unit": "元/天",
+    "skills": [
+      "excel",
+      "content",
+      "social_media"
+    ],
+    "activities": [
+      "growth_operations",
+      "content_planning",
+      "campaign_planning",
+      "data_analysis"
+    ],
+    "description": "协助用户活动、内容运营和业务数据复盘。",
+    "tasks": [
+      "维护内容排期与活动进度",
+      "整理用户反馈",
+      "跟踪活动数据并形成复盘"
+    ],
+    "unknown": [
+      "岗位实际工作安排需与招聘方核实",
+      "带教和实习生独立负责范围需进一步确认"
+    ],
+    "mentoring": null,
+    "date": "2026-12-06",
+    "is_demo": true,
+    "source": "项目虚构演示岗位"
+  },
+  {
+    "id": "job-hr-01",
+    "title": "招聘运营实习生",
+    "company": "虚构演示企业·和光科技",
+    "mark": "招",
+    "category": "人力资源",
+    "career": "hr",
+    "district": "上海·虹口",
+    "days": 3,
+    "months": 3,
+    "pay": 130,
+    "pay_unit": "元/天",
+    "skills": [
+      "excel",
+      "recruitment",
+      "communication"
+    ],
+    "activities": [
+      "recruitment",
+      "interview_communication",
+      "hr_data",
+      "employee_communication"
+    ],
+    "description": "协助招聘流程、候选人沟通和招聘数据维护。",
+    "tasks": [
+      "筛选和整理简历信息",
+      "协调面试安排",
+      "维护招聘进度表"
+    ],
+    "unknown": [
+      "岗位实际工作安排需与招聘方核实",
+      "带教和实习生独立负责范围需进一步确认"
+    ],
+    "mentoring": null,
+    "date": "2026-12-06",
+    "is_demo": true,
+    "source": "项目虚构演示岗位"
+  },
+  {
+    "id": "job-ot-01",
+    "title": "项目助理实习生",
+    "company": "虚构演示企业·远望研究",
+    "mark": "项",
+    "category": "其他",
+    "career": "other",
+    "district": "上海·杨浦",
+    "days": 3,
+    "months": 3,
+    "pay": 120,
+    "pay_unit": "元/天",
+    "skills": [
+      "ppt",
+      "excel",
+      "project_management"
+    ],
+    "activities": [
+      "project_execution",
+      "coordination",
+      "research_writing"
+    ],
+    "description": "支持项目资料整理、进度跟进和会议协作。",
+    "tasks": [
+      "整理项目资料",
+      "跟进任务进度",
+      "汇总会议结论和行动项"
+    ],
+    "unknown": [
+      "岗位实际工作安排需与招聘方核实",
+      "带教和实习生独立负责范围需进一步确认"
+    ],
+    "mentoring": null,
+    "date": "2026-12-06",
+    "is_demo": true,
+    "source": "项目虚构演示岗位"
+  }
+]

@@ -1,0 +1,144 @@
+#resume-area {scroll-margin-top: 76px}
+.resume-mode {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f1f5ef;
+  font-size: 13px;
+}
+.resume-steps {padding-left: 0; list-style: none}
+.resume-step.active {background: #eaf0e9; border-color: #bdd2c8;}
+.resume-form textarea[rows="2"] {min-height: 60px}
+.resume-photo-field {min-width: 0}
+.resume-photo-field button {margin-top: 6px; padding: 5px 8px; font-size: 12px}
+.resume-photo-field [role=status] {display: block; margin-top: 3px}
+.resume-template {
+  width: max-content;
+  max-width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid #bdd2c8;
+  border-radius: 8px;
+  background: #f5f8f3;
+}
+.resume-template-label {display: flex; align-items: center; gap: 8px; font-weight: 700; cursor: pointer}
+.resume-template-label input {accent-color: var(--blue); margin: 0}
+.resume-template-sample {margin-block: 10px}
+.resume-template-sample .resume-document {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 18pt 33pt 24pt;
+  box-shadow: 0 0 0 1px #aeb6b0;
+  zoom: .28;
+}
+.resume-output {
+  width: min(100%, 210mm);
+  min-height: 297mm;
+  padding: 18pt 33pt 24pt;
+  margin: 18px auto 0;
+  box-shadow: 0 0 0 1px #d9e1df;
+}
+.resume-document {
+  color: #111;
+  background: #fff;
+  font: 9pt/1.28 "Times New Roman", KaiTi, STKaiti, "Noto Serif CJK SC", SimSun, serif;
+  overflow-wrap: anywhere;
+}
+.resume-document-head {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 76pt;
+  margin-bottom: 3pt;
+  padding: 3pt 76pt;
+  text-align: center;
+  break-inside: avoid;
+}
+.resume-document h1 {margin: 0 0 6pt; font-size: 15pt; line-height: 1.18}
+.resume-contact-line {margin: 0; font-size: 9pt; white-space: pre-line}
+.resume-example-mark {margin: 3pt 0 0; color: #555; font-size: 8pt}
+.resume-portrait {
+  position: absolute;
+  right: 9pt;
+  top: 0;
+  display: block;
+  width: 60pt;
+  height: 76pt;
+  object-fit: cover;
+}
+.resume-portrait-placeholder {
+  display: grid;
+  place-items: center;
+  border: 1px solid #bfc2c6;
+  background: #f1f2f3;
+  color: #52565a;
+  font-size: 8pt;
+}
+.resume-block {margin-bottom: 4pt}
+.resume-block h2 {
+  margin: 0 0 3pt;
+  padding: 0 0 1pt;
+  color: #111;
+  border-bottom: .65pt solid #111;
+  font-size: 12pt;
+  line-height: 1.22;
+  break-after: avoid;
+}
+.resume-entry {margin: 0 0 5pt}
+.resume-entry-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+  gap: 6pt;
+  align-items: baseline;
+  margin-bottom: 1pt;
+  break-inside: avoid;
+  break-after: avoid;
+}
+.resume-entry-head strong {font-size: 10.5pt}
+.resume-role {font-style: italic}
+.resume-entry-meta {text-align: right; font-size: 8.5pt; max-width: 100%}
+.resume-dates {font-style: italic}
+.resume-entry p {margin: 0 0 1pt; white-space: pre-line}
+.resume-block ul {margin: 1pt 0 3pt; padding-left: 10pt}
+.resume-block li {margin: 0 0 1pt; padding-left: 1pt; break-inside: avoid}
+
+@media (max-width: 540px) {
+  .resume-builder {padding-inline: 12px}
+  .resume-output {min-height: 0; padding: 14px 12px 18px}
+  .resume-output .resume-document-head {padding-inline: 46px; min-height: 66px}
+  .resume-output .resume-portrait {width: 40px; height: 52px; right: 0}
+  .resume-output .resume-entry-meta {max-width: 108px}
+  .resume-output .resume-dates {font-size: 8pt}
+}
+@media (max-width: 360px) {
+  .resume-template-sample .resume-document {zoom: .24}
+}
+@page {size: A4; margin: 18pt 33pt 24pt}
+@media print {
+  body:has(#profile-view.active #resume-area:not([hidden]) #resume-result-step:not([hidden])) {
+    background: #fff;
+  }
+  #profile-view.active:has(#resume-result-step:not([hidden])) .profile-pane,
+  #profile-view.active:has(#resume-result-step:not([hidden])) .resume-builder {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+  }
+  .resume-mode {display: none !important}
+  .resume-output {
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+}

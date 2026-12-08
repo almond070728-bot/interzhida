@@ -1,0 +1,13 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const ctx={};vm.createContext(ctx);vm.runInContext(fs.readFileSync('a/personas.js','utf8'),ctx);
+const P=ctx.InternPersonas;
+const first={career_interests:['business_analysis','securities_research'],activity_interests:{data_analysis:'interested',industry_research:'interested',coordination:'interested'}};
+const experienced={career_interests:['market_operations'],activity_interests:{industry_research:'interested',content_planning:'interested',coordination:'interested'}};
+assert.equal(P.resolve(first).name,'数小析');
+assert.equal(P.resolve(experienced).name,'策小橙');
+assert.notEqual(P.svg(P.resolve(first)),P.svg(P.resolve(experienced)));
+assert.equal(P.resolve({}).name,'芽小途');
+assert.equal(P.resolve({...first,has_internship_experience:false}).id,P.resolve({...first,has_internship_experience:true}).id);
+assert.equal(P.resolve({...first,avatar_preferences:{preset_id:'researcher',nickname:'小书'}}).displayName,'小书');
+assert.equal(P.resolve({...first,avatar_preferences:{preset_id:'researcher',nickname:''}}).name,'研小知');
+console.log('Distinct preset figures, unknown fallback, stage independence and custom names checked.');

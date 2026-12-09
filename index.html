@@ -1,36 +1,130 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#2856ef">
-  <meta name="description" content="Intern职达，为上海财经大学学生提供实习画像、职业探索和有依据的岗位比较。">
-  <title>Intern职达 · 探索你的职业可能性</title>
-  <link rel="stylesheet" href="styles.css?v=v1.3.13">
-</head>
-<body class="embedded">
-  <header class="topbar">
-    <a class="brand" href="#explore" data-action="navigate" data-value="explore" aria-label="Intern职达首页"><span class="brand-symbol">i<span></span></span><span><b>Intern<span>职达</span></b><small>SUFE CAMPUS CAREERS</small></span></a>
-    <div class="header-actions"><span class="environment">上财 · 探索版</span><button class="avatar" data-action="navigate" data-value="profile" aria-label="查看个人画像">同</button></div>
-  </header>
-  <main id="app"></main>
-  <nav class="bottom-nav" aria-label="主要导航">
-    <button data-action="navigate" data-value="explore"><span data-icon="compass"></span>职业探索</button>
-    <button data-action="navigate" data-value="saved"><span data-icon="bookmark"></span>我的收藏<span id="saved-count" class="nav-count" hidden></span></button>
-    <button data-action="navigate" data-value="profile"><span data-icon="user"></span>个人画像</button>
-  </nav>
-  <dialog id="wizard" aria-labelledby="wizard-title"></dialog>
-  <dialog id="details" aria-labelledby="details-title"></dialog>
-  <dialog id="persona-dialog" aria-labelledby="persona-title"></dialog>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="config.js"></script>
-  <script src="data.js"></script>
-  <script src="analysis.js"></script>
-  <script src="remote-analysis.js"></script>
-  <script src="personas.js?v=v1.3.13"></script>
-  <script src="roles.js?v=v1.3.13"></script>
-  <script src="growth.js?v=1.3.13"></script>
-  <script src="app.js?v=v1.3.13"></script>
-  <script src="integration.js"></script>
-</body>
-</html>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Intern职达 · 实习与职业发展</title><style>
+:root{--ink:#18243a;--muted:#718096;--line:#e4e9f2;--blue:#315be8;--bg:#f4f6fa;--card:#fff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}.top{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100vw - 1440px)/2));position:sticky;top:0;z-index:5}.brand{font-size:22px;font-weight:850;color:#1e356c}.brand span{color:var(--blue)}.top small{color:var(--muted)}.main{max-width:1480px;margin:auto;padding:10px 24px 76px}.welcome{display:flex;justify-content:space-between;align-items:end;margin-bottom:10px}.welcome h1{font-size:23px}.welcome p{font-size:13px}.welcome h1{font-size:28px;margin:0;letter-spacing:-.03em}.welcome p{margin:4px 0 0;color:var(--muted)}.view{display:none}.view.active{display:block}.career-grid{display:grid!important;grid-template-columns:minmax(0,1.58fr) minmax(320px,1fr);gap:16px;align-items:stretch;width:100%;height:calc(100vh - 154px);min-height:520px;max-height:none}.career-left,.assistant-pane{min-width:0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 5px 22px rgba(22,48,91,.045)}.career-left iframe{width:100%;height:100%;min-height:0;border:0;background:#f5f7fb;display:block;overflow:auto}.assistant-pane{min-height:0;height:100%;max-height:none;overflow:hidden}.assistant-pane iframe{width:100%;height:100%;min-height:0;border:0;display:block;background:#fff}.profile-pane{max-width:1180px;margin:auto}.profile-tools{padding:12px 16px;display:flex;gap:8px;border-bottom:1px solid var(--line)}.profile-tools button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 12px;cursor:pointer}.profile-tools button.active{background:#edf2ff;color:var(--blue);border-color:#cbd8ff}.resume-builder{padding:20px;max-width:1050px;margin:auto}.resume-steps{display:flex;gap:10px;margin:0 0 18px;flex-wrap:wrap}.resume-step{padding:8px 13px;border:1px solid var(--line);border-radius:10px;color:var(--muted);background:#fff}.resume-step.active{background:#edf2ff;border-color:#cbd8ff;color:var(--blue);font-weight:750}.resume-section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}.resume-section h3{margin:0 0 4px}.resume-section p.help{margin:0 0 14px;color:var(--muted);font-size:13px}.resume-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.resume-form label{display:block;font-weight:650;font-size:13px}.resume-form input,.resume-form textarea,.resume-form select{width:100%;margin-top:5px;border:1px solid #d8dfec;border-radius:8px;padding:10px;font:inherit;background:#fff;color:var(--ink)}.resume-form textarea{min-height:92px;resize:vertical}.resume-form .wide{grid-column:1/-1}.resume-actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:14px 0}.primary,.secondary{border:0;border-radius:9px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}.primary{background:var(--blue);color:#fff}.secondary{background:#edf2ff;color:var(--blue)}.bottom{position:fixed;bottom:0;left:0;right:0;width:100%;height:64px;background:rgba(255,255,255,.98);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:7px 0 calc(7px + env(safe-area-inset-bottom));z-index:20;backdrop-filter:blur(12px)}.bottom button{width:100%;height:100%;min-width:0;border:0;background:none;color:#78869f;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:0 8px;font-size:14px;line-height:1.25;transition:color .15s ease}.bottom button.active{color:var(--blue);font-weight:750}.bottom .nav-icon{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}.bottom button:focus-visible{outline:2px solid var(--blue);outline-offset:-4px;border-radius:8px}.community-wrap{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}.community-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.community-title h2{margin:0}.community-frame{width:100%;height:calc(100vh - 260px);min-height:720px;border:0}.helper{color:var(--muted);font-size:13px}.profile-note{background:#eef3ff;border:1px solid #d9e3ff;border-radius:10px;padding:11px 13px;color:#40577f;margin-bottom:14px}@media(max-width:820px){.career-grid{grid-template-columns:1fr!important;height:auto;max-height:none}.assistant-pane{height:620px;min-height:520px}.career-left iframe{height:680px;min-height:680px}.welcome{display:block}.main{padding:10px 10px 78px}.top{padding:0 14px}.bottom{height:60px}.bottom button{font-size:13px}.bottom .nav-icon{width:20px;height:20px}}@media(max-width:600px){.career-left iframe{min-height:680px}.resume-form{grid-template-columns:1fr}.resume-form .wide{grid-column:auto}.top small{display:none}}
+@media print{.top,.bottom,.profile-tools,.resume-steps,.resume-section,.resume-actions,.welcome{display:none!important}body{background:#fff}.main{padding:0}}
+
+.career-grid{height:calc(100vh - 220px);min-height:360px}@media(max-width:820px){.career-grid{height:auto}}
+.career-grid{grid-template-columns:minmax(0,1.25fr) minmax(360px,1fr)}
+</style><link rel="stylesheet" href="workspace.css?v=1.3.13"><link rel="stylesheet" href="resume.css?v=1.3.14"></head><body>
+<header class="top">
+  <button class="brand" id="brand-home" type="button" aria-label="Intern职达，回到职业规划">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5h9M8 15v-4l9-7 3 4-9 7Z"/><path d="M12 19h8m-5-13 3 4"/></svg></span>
+    Intern职达
+  </button>
+  <nav class="bottom" aria-label="主导航">
+  <button class="active" data-view="career" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/></svg><span>职业规划</span></button>
+  <button data-view="community"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15a2 2 0 0 1-2 2H9l-5 4V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2Z"/><path d="M8 9h8m-8 4h5"/></svg><span>实习社区</span></button>
+  <button data-view="profile"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="10" r="2.3"/><path d="M8 16a4.4 4.4 0 0 1 8 0"/></svg><span>个人中心</span></button>
+</nav>
+  <small class="campus">上海财经大学 · 实习探索</small>
+</header>
+<main class="main">
+<div class="welcome"><div><h1 id="page-title">职业规划</h1><p id="page-desc">从实习画像出发，了解职业方向、练习岗位技能、比较实习机会。</p></div><button class="secondary assistant-link" id="assistant-link" type="button">职业助手 ↓</button></div>
+<section id="career-view" class="view active"><div class="career-grid"><section class="career-left"><iframe id="a-frame" src="./a/?user_id=student-a&embed=1&v=1.3.13" title="职业方向、岗位技能与实习机会"></iframe></section><aside class="assistant-pane"><iframe id="b-frame" src="./b.html?assistant=1&v=1.3.13" title="职业助手"></iframe></aside></div></section>
+<section id="community-view" class="view"><iframe id="community-frame" class="community-frame" src="./community.html?embed=1&v=1.3.13" title="实习与求职社区"></iframe></section>
+<section id="profile-view" class="view"><div class="pane profile-pane"><div class="profile-tools"><button class="active" id="profile-tab" type="button">我的档案</button><button id="resume-tab" type="button">我的简历</button></div><div id="profile-area"><div class="profile-note">档案由首次进入时的问卷生成。之后可随时在这里修改，职业规划与岗位问答会同步使用最新版本。</div><iframe id="profile-frame" src="./a/?user_id=student-a&embed=1&v=1.3.13&mirror=1#profile" title="我的个人档案" style="width:100%;height:calc(100vh - 150px);min-height:620px;border:0"></iframe></div>
+<section id="resume-area" hidden>
+  <div class="resume-builder">
+    <ol class="resume-steps" aria-label="简历制作进度">
+      <li class="resume-step active" data-resume-step="1" aria-current="step">1 填写经历</li>
+      <li class="resume-step" data-resume-step="2">2 选择版式</li>
+      <li class="resume-step" data-resume-step="3">3 预览简历</li>
+    </ol>
+    <div class="resume-mode">
+      <span id="resume-mode-text" role="status">我的草稿 · 保存在当前浏览器</span>
+      <button class="secondary" id="resume-demo-open" type="button">填入预设案例</button>
+      <button class="secondary" id="resume-demo-exit" type="button" hidden>返回我的草稿</button>
+    </div>
+    <div id="resume-input-step">
+      <section class="resume-section">
+        <h3>个人与教育信息</h3>
+        <p class="help">姓名和院校为必填项。证件照可选，仅保留在本次页面。</p>
+        <div class="resume-form">
+          <label>姓名 *<input data-resume="name" required placeholder="请输入姓名"></label>
+          <label>英文名（选填）<input data-resume="englishName"></label>
+          <label>手机 / 邮箱<input data-resume="contact" placeholder="手机、邮箱或其他联系方式"></label>
+          <label>院校 *<input data-resume="school" required placeholder="例如：上海财经大学"></label>
+          <label>专业<input data-resume="major" placeholder="例如：金融学"></label>
+          <label>院校所在地<input data-resume="schoolCity" placeholder="例如：上海"></label>
+          <label>入学时间<input data-resume="educationStart" placeholder="例如：2024.09"></label>
+          <label>毕业时间<input data-resume="graduation" placeholder="例如：2028.06"></label>
+          <label>GPA / 排名<input data-resume="gpa" placeholder="例如：3.7/4.0，专业前10%"></label>
+          <div class="resume-photo-field">
+            <label>证件照<input type="file" id="resume-photo" accept="image/jpeg,image/png,image/webp"></label>
+            <button id="resume-photo-remove" class="secondary" type="button" hidden>移除照片</button>
+            <span id="resume-photo-status" class="helper" role="status"></span>
+          </div>
+          <label class="wide">专业课程<textarea data-resume="courses" rows="2" placeholder="例如：公司金融、投资学、计量经济学"></textarea></label>
+        </div>
+      </section>
+      <section class="resume-section">
+        <h3>经历与技能</h3>
+        <p class="help" id="resume-entry-format">每段经历空一行。首行可用「名称｜岗位或角色｜城市｜时间」，接着每行写一条工作或成果。也可以直接粘贴普通文本。</p>
+        <div class="resume-form">
+          <label class="wide">实习 / 工作经历<textarea data-resume="internships" aria-describedby="resume-entry-format" placeholder="某公司｜投研实习生｜上海｜2026.07–2026.08"></textarea></label>
+          <label class="wide">比赛与获奖<textarea data-resume="awards" aria-describedby="resume-entry-format" placeholder="比赛名称｜角色或奖项｜城市｜时间"></textarea></label>
+          <label class="wide">科研与项目<textarea data-resume="research" aria-describedby="resume-entry-format" placeholder="项目名称｜本人角色｜城市｜时间"></textarea></label>
+          <label class="wide">课外活动<textarea data-resume="campus" aria-describedby="resume-entry-format" placeholder="活动或组织｜本人角色｜城市｜时间"></textarea></label>
+          <label class="wide">技能与兴趣爱好<textarea data-resume="skills" placeholder="例如：数据工具：Excel、SQL；兴趣：长跑"></textarea></label>
+        </div>
+      </section>
+      <div class="resume-actions"><button class="primary" id="to-template" type="button">下一步：选择简历版式 →</button></div>
+    </div>
+    <div id="resume-template-step" hidden>
+      <section class="resume-section">
+        <h3>选择简历版式</h3>
+        <div class="resume-template">
+          <label class="resume-template-label"><input type="radio" name="resume-template" value="sufe-finance" checked> 专业经历型（参考上传简历）</label>
+          <div class="resume-template-sample" aria-hidden="true"><div id="resume-template-preview" class="resume-document"></div></div>
+          <div class="helper">居中姓名 · 右上角可选证件照 · 地点和日期右对齐 · A4</div>
+        </div>
+      </section>
+      <div class="resume-actions"><button class="secondary" id="back-resume" type="button">← 返回修改经历</button><button class="primary" id="generate-resume" type="button">一键生成简历</button></div>
+    </div>
+    <div id="resume-result-step" hidden>
+      <div class="resume-actions"><button class="secondary" id="edit-resume" type="button">← 修改经历</button><button class="primary" id="print-resume" type="button">打印 / 导出 PDF</button></div>
+      <article class="resume-output resume-document" id="resume-content" aria-label="生成的简历"></article>
+    </div>
+  </div>
+</section>
+</div></section></main>
+
+<script src="profile-sync.js?v=1.3.13"></script>
+<script>
+const views=['career','community','profile'];
+const $=id=>document.getElementById(id);
+function switchView(v){
+  views.forEach(x=>$(x+'-view').classList.toggle('active',x===v));
+  document.querySelectorAll('.bottom button').forEach(b=>{
+    const active=b.dataset.view===v;
+    b.classList.toggle('active',active);
+    if(active)b.setAttribute('aria-current','page');
+    else b.removeAttribute('aria-current');
+  });
+  $('page-title').textContent={career:'职业规划',community:'实习与求职社区',profile:'个人中心'}[v];
+  $('page-desc').textContent={career:'从实习画像出发，了解职业方向、练习岗位技能、比较实习机会。',community:'找实习线索、看同学经验，或发一条求助。',profile:'查看职业档案，整理求职简历。'}[v];
+  $('assistant-link').hidden=v!=='career';
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('.bottom button').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
+$('brand-home').onclick=()=>switchView('career');
+$('assistant-link').onclick=()=>{
+  $('b-frame').parentElement.scrollIntoView({block:'start'});
+  $('b-frame').focus({preventScroll:true});
+};
+$('profile-tab').onclick=()=>{$('profile-area').hidden=false;pf.contentWindow.location.hash='profile';$('resume-area').hidden=true;$('profile-tab').classList.add('active');$('resume-tab').classList.remove('active')};$('resume-tab').onclick=()=>{$('profile-area').hidden=true;$('resume-area').hidden=false;$('resume-tab').classList.add('active');$('profile-tab').classList.remove('active')};
+const af=$('a-frame'),pf=$('profile-frame'),bf=$('b-frame');
+function currentProfile(){try{const m=af.contentWindow.InternModuleA;return m?m.getProfile():null}catch{return null}}
+const profileBridge=InternProfileSync.create(p=>{try{const mirror=pf.contentWindow.InternModuleA;if(mirror&&JSON.stringify(mirror.getProfile())!==JSON.stringify(p))mirror.setDisplayProfile(p)}catch{}try{bf.contentWindow.postMessage({source:'internzhida-shell',type:'profile',profile:p},location.origin)}catch{}});
+function sendProfile(p=currentProfile()){profileBridge.publish(p)}
+function syncProfile(p){if(!p)return;if(p.is_demo){sendProfile(p);return;}try{if(JSON.stringify(af.contentWindow.InternModuleA?.getProfile())!==JSON.stringify(p))af.contentWindow.InternModuleA?.setProfile(p)}catch{}try{if(JSON.stringify(pf.contentWindow.InternModuleA?.getProfile())!==JSON.stringify(p))pf.contentWindow.InternModuleA?.setProfile(p)}catch{}window.InternResume?.fillFromProfile(p);sendProfile(p)}
+af.addEventListener('load',()=>{try{af.contentWindow.addEventListener('internzhida:active-profile-changed',e=>sendProfile(e.detail));af.contentWindow.addEventListener('internzhida:profile-updated',e=>syncProfile(e.detail));af.contentWindow.addEventListener('internzhida:profile-draft-updated',e=>syncProfile(e.detail))}catch{}sendProfile();setTimeout(async()=>{try{const m=af.contentWindow.InternModuleA;if(!m)return;if(new URLSearchParams(location.search).get('prefill')==='1'){m.openPrefilledQuestionnaire();return;}if(m.getProfile())return;try{await af.contentWindow.InternIntegration?.loadRemoteProfile?.()}catch{}if(!m.getProfile())m.openQuestionnaire();}catch{}},150)});pf.addEventListener('load',()=>{try{pf.contentWindow.addEventListener('internzhida:mirror-action',e=>{const m=af.contentWindow.InternModuleA;if(e.detail.action==='exit-demo'){m.exitDemo();return;}switchView('career');if(e.detail.action==='customize-persona')m.openPersonaEditor();else m.openQuestionnaire(e.detail.step)});pf.contentWindow.addEventListener('internzhida:profile-updated',e=>syncProfile(e.detail));pf.contentWindow.addEventListener('internzhida:profile-draft-updated',e=>syncProfile(e.detail))}catch{}sendProfile();profileBridge.replay()});bf.addEventListener('load',()=>{sendProfile();profileBridge.replay()});window.addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.source!=='internzhida-shell')return;if(e.data.type==='open-chat'){switchView('career');if(matchMedia('(max-width: 820px)').matches)bf.parentElement.scrollIntoView({block:'start'});setTimeout(()=>sendProfile(),100);setTimeout(()=>bf.contentWindow.postMessage({source:'internzhida-shell',type:'analyze-job',job:e.data.job,experience:e.data.experience},location.origin),250)}});
+window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==bf.contentWindow||e.data?.source!=='internzhida-b')return;if(e.data.type==='profile-ready'){sendProfile();profileBridge.replay()}if(e.data.type==='edit-profile'){switchView('career');af.contentWindow.InternModuleA?.openQuestionnaire()}});
+</script>
+<script src="resume.js?v=1.3.14"></script>
+<script>
+if(new URLSearchParams(location.search).get('view')==='resume'){
+  switchView('profile');
+  $('resume-tab').click();
+}
+</script>
+</body></html>
